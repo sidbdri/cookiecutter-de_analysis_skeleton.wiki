@@ -1,3 +1,23 @@
+# Chip-Seq
+
+## alignment tool
+
+bowtie2
+
+
+## peak calling 
+
+[MACS](http://liulab.dfci.harvard.edu/MACS/index.html)
+[DFilter](https://www.nature.com/articles/nbt.2596)
+
+## Differential peak calling 
+
+see [wiki](https://en.wikipedia.org/wiki/Peak_calling)
+
+--- 
+
+
+
 [some video intro](https://www.ebi.ac.uk/training/online/course/ebi-next-generation-sequencing-practical-course/chip-seq-analysis/chip-seq-practical)
 
 [CHIP-SEQ](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml#getting-started-with-bowtie-2-lambda-phage-example)
