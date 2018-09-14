@@ -16,6 +16,7 @@ see [wiki](https://en.wikipedia.org/wiki/Peak_calling)
 
 --- 
 
+![image](https://user-images.githubusercontent.com/3407502/45561521-dc1ae280-b83f-11e8-91f4-103d78f596d2.png)
 
 
 [some video intro](https://www.ebi.ac.uk/training/online/course/ebi-next-generation-sequencing-practical-course/chip-seq-analysis/chip-seq-practical)
