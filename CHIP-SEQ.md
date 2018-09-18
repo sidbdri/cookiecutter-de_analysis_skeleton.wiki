@@ -57,8 +57,27 @@
 
 ### Peak calling
 
-> * MACS
-> * SIPeS
+* [BayesPeak](http://bioconductor.org/packages/release/bioc/html/BayesPeak.html)
+* [BEADS§](http://beads.sourceforge.net/)
+* [CCAT](http://cmb.gis.a-star.edu.sg/ChIPSeq/paperCCAT.htm)
+* [CisGenome](http://www.biostat.jhsph.edu/~hji/cisgenome/)
+* [CSAR](http://bioconductor.org/packages/release/bioc/html/CSAR.html)
+* [dPeak](http://www.stat.wisc.edu/~chungdon/dpeak/)
+* [GPS/GEM](http://cgs.csail.mit.edu/gps/)
+* [HPeak](http://www.sph.umich.edu/csg/qin/HPeak/)
+* [MACS](https://github.com/taoliu/MACS/)
+* [NarrowPeaks](http://bioconductor.org/packages/release/bioc/html/NarrowPeaks.html)
+* [PeakAnalyzer/ PeakSplitter](http://www.bioinformatics.org/peakanalyzer)
+* [PeakRanger](http://ranger.sourceforge.net/)
+* [PeakSeq](http://info.gersteinlab.org/PeakSeq)
+* [polyaPeak](http://web1.sph.emory.edu/users/hwu30/polyaPeak.html)
+* [RSEG](http://smithlab.usc.edu/histone/rseg/)
+* [SICER](http://home.gwu.edu/~wpeng/Software.htm)
+* [SIPeS](http://gmdd.shgmo.org/Computational-Biology/ChIP-Seq/download/SIPeS)
+* [SISSRs](http://sissrs.rajajothi.com/)
+* [SPP](http://compbio.med.harvard.edu/Supplements/ChIP-seq/)
+* [USeq](http://sourceforge.net/projects/useq/)
+* [ZINBA](http://code.google.com/p/zinba/)
 
 > predict the regions of the genome where the ChIPed protein is bound by finding regions with significant numbers of mapped reads (peaks)
 
@@ -91,7 +110,21 @@
 
 * BEDTools
 * DIME
-* MAnorm
+* MAnorma
+
+[ChIPDiff](http://cmb.gis.a-star.edu.sg/ChIPSeq/paperChIPDiff.htm)  Differential histone modification sites using a hidden Markov model
+[Comparative ChIP-seq](http://www.starklab.org/data/bardet_natprotoc_2011/)  Fold change ratio between normalized peak heights
+[DBChIP](http://pages.cs.wisc.edu/~kliang/DBChIP/)  Assigns uncertainty measures in a test of non-differential binding (uses edgeR)
+[DESeq§](http://www.bioconductor.org/packages/release/bioc/html/DESeq.html)  Test based on a model using the negative binomial distribution
+[DiffBind](http://www.bioconductor.org/packages/release/bioc/html/DiffBind.html)  Differential binding affinity analysis (uses edgeR and DESeq)
+[DIME](http://cran.r-project.org/web/packages/DIME/)  Differential identiﬁcation using mixtures ensemble
+[edgeR§](http://www.bioconductor.org/packages/release/bioc/html/edgeR.html)  Empirical Bayes estimation and exact tests based on the negative binomial distribution
+[MACS (version 2)](https://github.com/taoliu/MACS/)  Differential peak detection based on paired four bedGraph files
+[MAnorm](http://bcb.dfci.harvard.edu/~gcyuan/MAnorm/MAnorm.htm)  Robust regression to derive a linear model
+[MMDiff](http://bioconductor.org/packages/release/bioc/html/MMDiff.html)  Differences in shape using Kernel methods
+[NarrowPeaks](http://bioconductor.org/packages/release/bioc/html/NarrowPeaks.html)  Shape-based analysis of variation using functional PCA
+[POLYPHEMUS](http://cran.r-project.org/web/packages/polyphemus/)  Non-linear normalization on RNA Pol II profiling
+
 
 > In order to increase sensitivity for detecting differentially bound regions (at the expense of increasing the number of false positives), more relaxed thresholds can be used to find peaks at each condition. Then, depending on the biological question, the sets of peaks called in any of the conditions can be considered separately or collapsed into one or more meaningful lists of consensus peak regions.
 
@@ -129,6 +162,9 @@
 
 > therefore we recommend using several methods for peak calling.
 
+> distal regulatory region (3D structure)
+> * chromatin interaction analysis by paired-end tags (CHIA-PET)
+> * chromosome conformation capture assays
 
 ## alignment tool
 
