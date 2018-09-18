@@ -6,6 +6,8 @@
 
 ---
 
+# Note from reading : [Practical Guidelines for the Comprehensive Analysis of ChIP-seq Data](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003326)
+
 ## Steps: 
 1. cross-links bound proteins to chromatin
 2. fragments the chromatin 
@@ -91,9 +93,42 @@
 * DIME
 * MAnorm
 
-> In order to increase sensitivity for detecting differentially bound regions (at the expense of increasing the number of false positives), more relaxed thresholds can be used to find peaks at each condition. Then, depending on the biological ques- tion, the sets of peaks called in any of the conditions can be considered separately, or collapsed into one or more meaningful lists ofconsensus peak regions.
+> In order to increase sensitivity for detecting differentially bound regions (at the expense of increasing the number of false positives), more relaxed thresholds can be used to find peaks at each condition. Then, depending on the biological question, the sets of peaks called in any of the conditions can be considered separately or collapsed into one or more meaningful lists of consensus peak regions.
 
 ### Peak Annotation
+
+* BEDTools
+* Bioconductor package ChIPpeakAnno
+* CEAS
+
+> The aim ofthe annotation is to associate the ChIP-seq peaks with functionally relevant genomic regions, such as gene promoters, transcription start sites, inter-genic regions, etc.
+
+> In the first step, one uploads the peaks and reads (in an appropriate format, e.g., BED or GFF for peaks, WIG or bedGraph for normalized read coverage; for example in a genome browser, where regions can be manually examined in search for associations with annotated genomic features.
+
+> A systematic analysis can also be performed using tools in packages such as BEDTools to compute the distance from each peak to the nearest landmark (e.g., TSS), or to identify the genes within a given distance of a peak. 
+
+> The output of such ‘‘location analyses,’’ obtained can be further cor- related with expression data (e.g., to determine if proximity of a gene to a peak is correlated with its expression) or subjected to a gene ontology analysis (e.g., to determine if the ChIPed protein is involved in particular biological processes).
+
+> Sometimes, the reads densities rela- tive to a specific annotated feature are plotted and compared across different samples, thus revealing protein-binding pattern differences between them
+
+
+### Motif Analysis
+
+> When the motif of the ChIPed protein is already known, motif analysis provides validation of the success of the experiment. **QC**
+
+> Even when the motif is not known before hand, identifying a centrally located motif in a large fraction of the peaks by motif analysis is indicative of a successful experiment.
+
+> Motif analysis is applied to the genomic regions identified by peak-calling algorithms. Hence, the first step in motif analysis is to assemble a set of genomic sequences in FASTA format corresponding to all the significant ChIP-seq peaks.
+
+
+### outlook
+
+> The number of false positive peaks can be reduced both experimentally and computationally
+> * Improving antibody specificity
+> * Another way to eliminate massive amounts of false positive peaks is to limit the regulatory binding sites to nucleosome-depleted regions, which are accessible for regulator binding. （94% of the human transcription factor binding sites fell into DNase hypersensitivity regions）
+
+> therefore we recommend using several methods for peak calling.
+
 
 ## alignment tool
 
