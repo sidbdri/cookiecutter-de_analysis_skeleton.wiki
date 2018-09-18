@@ -4,7 +4,96 @@
 
 > ChIP-Seq identifies the binding sites of DNA-associated proteins and can be used to map global binding sites for a given protein. Unlike arrays and other approaches used to investigate the epigenome, which are inherently biased because they require probes derived from known sequences, ChIP-Seq does not require prior knowledge. ChIP-Seq delivers genome-wide profiling with massively parallel sequencing, generating millions of counts across multiple samples for cost-effective, precise analysis. *[illumina ChIP-seq website](https://www.illumina.com/techniques/sequencing/dna-sequencing/chip-seq.html)
 
+---
 
+## Steps: 
+1. cross-links bound proteins to chromatin
+2. fragments the chromatin 
+3. captures the DNA fragments bound to one protein using an antibody specific to it
+4. sequences the ends of the captured fragments using next-generation sequencing (NGS)
+5. Computational mapping of the sequenced DNA identifies the genomic locations
+6.
+
+### Sequencing Depth
+> For mammalian transcription factors (TFs) and chromatin modifications such as enhancer-associated histone marks, which are typically localized at specific, narrow sites and have on the order of thousands of binding sites, 20 million reads may be adequate (4 million reads for worm and fly TFs).
+
+> Proteins with more binding sites (e.g., RNA Pol II) or broader factors, including most histone marks, will require more reads, up to 60 million for mammalian ChIP-seq.
+
+> Importantly, control samples should be sequenced significantly deeper than the ChIP ones in a TF experiment and in experiments involving diffused broad-domain chromatin data. 
+
+> To ensure that the chosen sequencing depth was adequate, a **saturation analysis** is recommended—the peaks called should be consistent when the next two steps (read mapping and peak calling) are performed on increasing numbers of reads chosen at random from the actual reads.
+
+### Read Mapping and Quality Metrics
+
+* Bowtie(2) 
+* BWA
+* SOAP
+* MAQ
+
+
+* FastQC
+* Phred quality scores
+* sickle
+* preseq 
+* ENCODE
+
+> It is important to consider the percentage ofuniquely mapped reads reported by the mapper. The percentage varies between organisms, and for human, mouse, or Arabidopsis ChIP-seq data, above 70% uniquely mapped reads is normal, whereas less than 50% may be cause for concern.
+
+> A low percentage of uniquely mapped reads often is due either
+> * excessive amplification in the PCR step, 
+> * inadequate read length, 
+> * problems with the sequencing platform,
+> * or ChIPed proteins it may be unavoidable (e.g., if the protein binds frequently in repetitive DNA)
+
+> The read mappers are designed to allow a (user-settable) number of mismatches in the reads, and it is important to choose this parameter to be appropriate with the NGS platform being used (consult the manufacturer).
+
+> A final potential cause of high numbers of ‘‘multi- mapping’’ reads is that the protein binds frequently in regions of repeated DNA. Using paired-end sequencing to reduce the mapping ambiguity may help.
+
+> Note that multi-mapping will be ignored (filtered out) by most peak-calling algorithms
+
+> After mapping, the signal-to-noise ratio(SNR) of the ChIP-seq experiment should be assessed to detect several possible failure modes including insufficient enrichment by immunoprecipitation step, poor fragment-size selection, or insufficient sequencing depth. for example via quality metrics such as strand cross-correlation (build in MACS) or IP enrichment estimation using the software package CHANCE.
+
+### Peak calling
+
+> * MACS
+> * SIPeS
+
+> predict the regions of the genome where the ChIPed protein is bound by finding regions with significant numbers of mapped reads (peaks)
+
+> A fine balance between sensitivity and specificity depends on choosing an appropriate peak-calling algorithm and normalization method based on the type of protein ChIPed
+
+> It is strongly recommended that mapped reads from a control sample be used (e.g., from input DNA), although some peak callers can use GC content or mappability as information necessary to assess the level of non-specific or back- ground binding.
+
+> Duplicate reads (same 59 end) can be removed before peak calling to improve specificity 
+
+> Existing peak callers have many user-settable parameters that can greatly affect the number and quality of the peaks called. For instance, the enrichment metric for most peak callers, such as p-value or FDR, could be hugely affected by the statistical model used, the sequencing depth, or the actual number of binding sites in the genome. Thus, using the same p-value or FDR threshold does not ensure that the numbers ofpeaks called are comparable across libraries and diffe- rent peak callers. A better approach is to threshold the irreproducible discovery rate (IDR), which, along with motif analysis, can also aid in choosing the best peak-calling algorithm and parameter settings.
+
+### Assessment of Reproducibility
+
+> To ensure that experimental results are reproducible, it is recommended to perform at least two biological replicates of each ChIP-seq experiment and examine the reproducibility of both the reads and identified peaks.
+
+> reproducibility of the reads can be measured by Pearson correlation coefficient (PCC) of the (mapped) read counts at each genomic position. (The range of PCC is typically from 0.3–0.4 (for unrelated samples) to .0.9 (for replicate samples in high-quality experiments)
+
+> Low values typically suggest one or both replicates may be oflow quality.
+
+> However, this quantity can be dominated by a small number of very highly enriched regions, so it may not reflect the reproducibility for regions that are less enriched. Thus it is important to remove the artefact regions with high ChIP signals, such as regions near centromeres, telomeres, satellite repeats, and ENCODE and 1000 Genomes blacklisted regions, before computing the PCC. 
+
+> To measure the reproducibility at the level of peak calling, IDR analysis can be applied to the two sets of peaks identified from a pair of replicates. 
+
+> This analysis assesses the rank consistency of identified peaks between replicates, and outputs the number of peaks that pass a user-specified reproducibility threshold (e.g., IDR= 0.05).
+
+> It has been reported that using a reproducibility- based metric (e.g., IDR) rather than an enrichment-based metric (e.g., FDR or p- value) makes the numbers of peaks declared more comparable across experi- ments. In addition, IDR analysis can also be used for comparing and selecting peak callers and identifying experiments with low quality.
+
+
+### Differential Binding Analysis
+
+* BEDTools
+* DIME
+* MAnorm
+
+> In order to increase sensitivity for detecting differentially bound regions (at the expense of increasing the number of false positives), more relaxed thresholds can be used to find peaks at each condition. Then, depending on the biological ques- tion, the sets of peaks called in any of the conditions can be considered separately, or collapsed into one or more meaningful lists ofconsensus peak regions.
+
+### Peak Annotation
 
 ## alignment tool
 
