@@ -14,7 +14,9 @@
 3. captures the DNA fragments bound to one protein using an antibody specific to it
 4. sequences the ends of the captured fragments using next-generation sequencing (NGS)
 5. Computational mapping of the sequenced DNA identifies the genomic locations
-6.
+6. QC
+7. Peak calling
+8. Differential Binding Analysis
 
 ### Sequencing Depth
 > For mammalian transcription factors (TFs) and chromatin modifications such as enhancer-associated histone marks, which are typically localized at specific, narrow sites and have on the order of thousands of binding sites, 20 million reads may be adequate (4 million reads for worm and fly TFs).
