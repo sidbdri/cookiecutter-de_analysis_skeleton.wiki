@@ -9,11 +9,13 @@
 # Note from reading : [Practical Guidelines for the Comprehensive Analysis of ChIP-seq Data](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003326)
 
 ## Steps: 
+* Experimental
 1. cross-links bound proteins to chromatin
 2. fragments the chromatin 
 3. captures the DNA fragments bound to one protein using an antibody specific to it
 4. sequences the ends of the captured fragments using next-generation sequencing (NGS)
 5. Computational mapping of the sequenced DNA identifies the genomic locations
+* Computational
 6. QC
 7. Peak calling
 8. Differential Binding Analysis
