@@ -1,5 +1,11 @@
 # Chip-Seq
 
+> ChIP-Seq enables a thorough examination of the interactions between proteins and nucleic acids on a genome-wide scale. *[illumina ChIP-seq website](https://www.illumina.com/techniques/sequencing/dna-sequencing/chip-seq.html)
+
+> ChIP-Seq identifies the binding sites of DNA-associated proteins and can be used to map global binding sites for a given protein. Unlike arrays and other approaches used to investigate the epigenome, which are inherently biased because they require probes derived from known sequences, ChIP-Seq does not require prior knowledge. ChIP-Seq delivers genome-wide profiling with massively parallel sequencing, generating millions of counts across multiple samples for cost-effective, precise analysis. *[illumina ChIP-seq website](https://www.illumina.com/techniques/sequencing/dna-sequencing/chip-seq.html)
+
+
+
 ## alignment tool
 
 bowtie2
@@ -7,8 +13,13 @@ bowtie2
 
 ## peak calling 
 
-[MACS](http://liulab.dfci.harvard.edu/MACS/index.html)
-[DFilter](https://www.nature.com/articles/nbt.2596)
+### [MACS](http://liulab.dfci.harvard.edu/MACS/index.html) 
+
+[Nature Protocols Paper](https://www.nature.com/articles/nprot.2012.101)
+
+[Github](https://github.com/taoliu/MACS)
+
+### [DFilter](https://www.nature.com/articles/nbt.2596)
 
 ## Differential peak calling 
 
