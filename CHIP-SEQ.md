@@ -8,6 +8,9 @@
 
 # Note from reading : [Practical Guidelines for the Comprehensive Analysis of ChIP-seq Data](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003326)
 
+
+<details><summary>Note</summary>
+
 ## Steps: 
 * Experimental
 1. cross-links bound proteins to chromatin
@@ -189,14 +192,17 @@ bowtie2
 
 see [wiki](https://en.wikipedia.org/wiki/Peak_calling)
 
+</details>
+
+
 --- 
+<details><summary>img</summary>
 
 ![image](https://user-images.githubusercontent.com/3407502/45561521-dc1ae280-b83f-11e8-91f4-103d78f596d2.png)
 
+![some video intro](https://www.ebi.ac.uk/training/online/course/ebi-next-generation-sequencing-practical-course/chip-seq-analysis/chip-seq-practical)
 
-[some video intro](https://www.ebi.ac.uk/training/online/course/ebi-next-generation-sequencing-practical-course/chip-seq-analysis/chip-seq-practical)
-
-[CHIP-SEQ](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml#getting-started-with-bowtie-2-lambda-phage-example)
+![CHIP-SEQ](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml#getting-started-with-bowtie-2-lambda-phage-example)
 
 ![image](https://user-images.githubusercontent.com/3407502/45498022-19646f00-b771-11e8-93ce-60b498668908.png)
 
@@ -205,6 +211,13 @@ see [wiki](https://en.wikipedia.org/wiki/Peak_calling)
 
 
 ![image](https://user-images.githubusercontent.com/3407502/45498918-1ff3e600-b773-11e8-8831-24118fd606db.png)
+
+</details>
+
+
+
+
+
 
 
 QC:
@@ -225,7 +238,52 @@ alignment result %
 
 # [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml#getting-started-with-bowtie-2-lambda-phage-example):
 ## build index
+
 $BT2_HOME/bowtie2-build $BT2_HOME/example/reference/lambda_virus.fa lambda_virus
+
 ## align
+### unpaired
+```bash
 $BT2_HOME/bowtie2 -x lambda_virus -U $BT2_HOME/example/reads/reads_1.fq -S eg1.sam
+
+10000 reads; of these:
+  10000 (100.00%) were unpaired; of these:
+    596 (5.96%) aligned 0 times
+    9404 (94.04%) aligned exactly 1 time
+    0 (0.00%) aligned >1 times
+94.04% overall alignment rate
+```
+
+### paired
+```bash
+$BT2_HOME/bowtie2 -x lambda_virus -1 $BT2_HOME/example/reads/reads_1.fq -2 $BT2_HOME/example/reads/reads_2.fq -S eg2.sam
+
+10000 reads; of these:
+  10000 (100.00%) were paired; of these:
+    834 (8.34%) aligned concordantly 0 times
+    9166 (91.66%) aligned concordantly exactly 1 time
+    0 (0.00%) aligned concordantly >1 times
+    ----
+    834 pairs aligned concordantly 0 times; of these:
+      42 (5.04%) aligned discordantly 1 time
+    ----
+    792 pairs aligned 0 times concordantly or discordantly; of these:
+      1584 mates make up the pairs; of these:
+        1005 (63.45%) aligned 0 times
+        579 (36.55%) aligned exactly 1 time
+        0 (0.00%) aligned >1 times
+94.97% overall alignment rate
+```
+### local align
+```bash
+$BT2_HOME/bowtie2 --local -x lambda_virus -U $BT2_HOME/example/reads/longreads.fq -S eg3.sam
+
+6000 reads; of these:
+  6000 (100.00%) were unpaired; of these:
+    158 (2.63%) aligned 0 times
+    5636 (93.93%) aligned exactly 1 time
+    206 (3.43%) aligned >1 times
+97.37% overall alignment rate
+```
+
 
