@@ -210,3 +210,22 @@ see [wiki](https://en.wikipedia.org/wiki/Peak_calling)
 QC:
 fastqc
 alignment result %
+
+
+
+
+
+
+
+
+
+---
+---
+---
+
+# [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml#getting-started-with-bowtie-2-lambda-phage-example):
+## build index
+$BT2_HOME/bowtie2-build $BT2_HOME/example/reference/lambda_virus.fa lambda_virus
+## align
+$BT2_HOME/bowtie2 -x lambda_virus -U $BT2_HOME/example/reads/reads_1.fq -S eg1.sam
+
