@@ -235,6 +235,7 @@ alignment result %
 ---
 ---
 ---
+<details><summary>Bowtie2</summary>
 
 # [Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/manual.shtml#getting-started-with-bowtie-2-lambda-phage-example):
 ## build index
@@ -285,5 +286,18 @@ $BT2_HOME/bowtie2 --local -x lambda_virus -U $BT2_HOME/example/reads/longreads.f
     206 (3.43%) aligned >1 times
 97.37% overall alignment rate
 ```
+
+### turn into bam
+```
+sambamba view -S -f bam eg2.sam > eg2.bam
+sambamba sort eg2.bam
+
+</details>
+
+
+
+
+
+
 
 
