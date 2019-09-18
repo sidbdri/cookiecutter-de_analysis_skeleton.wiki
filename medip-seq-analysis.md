@@ -101,3 +101,13 @@ sambamba index ~/tmp/igv/glucose/20CC.In.mouse.ch12.bam &
 ```
 
 ![image](https://user-images.githubusercontent.com/3407502/65151138-654d9200-da1d-11e9-87b1-601dd03bb9e3.png)
+
+
+- Check-2
+```R
+       seqnames              ranges strand |      Conc  Conc_2CC Conc_20CC      Fold   p-value       FDR
+          <Rle>           <IRanges>  <Rle> | <numeric> <numeric> <numeric> <numeric> <numeric> <numeric>
+   617       12   85470056-85470194      * |      3.03      0.39      3.91     -3.52  2.61e-07  0.000261
+```
+
+![image](https://user-images.githubusercontent.com/3407502/65151555-3be13600-da1e-11e9-8e55-a3693dc5799a.png)
