@@ -15,6 +15,8 @@ It seems that the 4 mismatches/10 mismatches gave the best results, thus we choo
 ## 3. Differential binding analysis
 - [DIFFBIND](https://bioconductor.org/packages/release/bioc/vignettes/DiffBind/inst/doc/DiffBind.pdf). I received a pervious used [script](https://github.com/sidbdri/glucose_epigenetics/tree/medip_seq/medipseq/meta_data/igmm_dipseqscripts) from igmm and developed our own script on top of the igmm script.
 
+  - some [discussion](https://support.bioconductor.org/p/79725/) RE using EDGER or DESEQ2 in DIFFBIND
+
 ### General workflow (20CC vs 2CC mouse as exmaple)
 - 1. Reading in the peaksets (MACS results)
 ![image](https://user-images.githubusercontent.com/3407502/65144319-054fef00-da0f-11e9-9e7f-748eff3f5067.png)
