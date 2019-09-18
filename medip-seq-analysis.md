@@ -111,3 +111,5 @@ sambamba index ~/tmp/igv/glucose/20CC.In.mouse.ch12.bam &
 ```
 
 ![image](https://user-images.githubusercontent.com/3407502/65151555-3be13600-da1e-11e9-8e55-a3693dc5799a.png)
+
+![image](https://user-images.githubusercontent.com/3407502/65152942-cd51a780-da20-11e9-96c3-3e18c87a6ac7.png)
