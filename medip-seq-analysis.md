@@ -4,15 +4,15 @@ The scripts are based on the [glucose project](https://github.com/sidbdri/glucos
 
 
 
-## 1.Sargasso 
+## 1. Sargasso 
 Sargasso parameter test results can be found [here](https://github.com/sidbdri/glucose_epigenetics/wiki/medip-seq)
 It seems that the 4 mismatches/10 mismatches gave the best results, thus we choose to use this for now.
 
 
-## 2.Peak calling
+## 2. Peak calling
 - [MACS](https://github.com/taoliu/MACS)
 
-## 3.Differential binding analysis
+## 3. Differential binding analysis
 - [DIFFBIND](https://bioconductor.org/packages/release/bioc/vignettes/DiffBind/inst/doc/DiffBind.pdf). I received a pervious used [script](https://github.com/sidbdri/glucose_epigenetics/tree/medip_seq/medipseq/meta_data/igmm_dipseqscripts) from igmm and developed our own script on top of the igmm script.
 
 ### General workflow (20CC vs 2CC mouse as exmaple)
@@ -23,7 +23,9 @@ This shows how many peaks are in each peakset, as well as (in the first line) th
 
 ![image](https://user-images.githubusercontent.com/3407502/65144405-392b1480-da0f-11e9-8f09-d7ca1584c877.png)
 
-a correlation heatmap gives an initial clustering of the samples using the cross-correlations of each row of the binding matrix. Note the 2CC samples peaksets are more consistency across replicates than the 20CC samples.
+a correlation heatmap gives an initial clustering of the samples using the cross-correlations of each row of the binding matrix. Note the 2CC samples peaksets are more consistency across replicates than the 20CC samples. 
+
+Question: do we really want to use 20CC as a base condition?
 
 - 2. Counting reads
 
@@ -62,3 +64,40 @@ MA plots are a useful way to visualize the effect of normalization on data, as w
 which of the data points are being identified as differentially bound. Left using EDGER (non-normalized read count top) while right using DESEQ2. 
 ![image](https://user-images.githubusercontent.com/3407502/65148057-5b289500-da17-11e9-81d7-61e42e3324b7.png)
 
+---
+As a check, I use IGV to manually inspect the peak sites identified in chromosome 12.
+
+```bash
+
+mkdir -p ~/tmp/igv/glucose/
+sambamba view -f bam -F 'ref_id==3' 2CC.1.mouse.bam > ~/tmp/igv/glucose/2CC.1.mouse.ch12.bam &
+sambamba view -f bam -F 'ref_id==3' 2CC.2.mouse.bam > ~/tmp/igv/glucose/2CC.2.mouse.ch12.bam &
+sambamba view -f bam -F 'ref_id==3' 2CC.3.mouse.bam > ~/tmp/igv/glucose/2CC.3.mouse.ch12.bam &
+sambamba view -f bam -F 'ref_id==3' 2CC.In.mouse.bam > ~/tmp/igv/glucose/2CC.In.mouse.ch12.bam &
+
+sambamba view -f bam -F 'ref_id==3' 20CC.1.mouse.bam > ~/tmp/igv/glucose/20CC.1.mouse.ch12.bam &
+sambamba view -f bam -F 'ref_id==3' 20CC.2.mouse.bam > ~/tmp/igv/glucose/20CC.2.mouse.ch12.bam &
+sambamba view -f bam -F 'ref_id==3' 20CC.3.mouse.bam > ~/tmp/igv/glucose/20CC.3.mouse.ch12.bam &
+sambamba view -f bam -F 'ref_id==3' 20CC.In.mouse.bam > ~/tmp/igv/glucose/20CC.In.mouse.ch12.bam &
+
+wait 
+
+sambamba index ~/tmp/igv/glucose/2CC.1.mouse.ch12.bam &
+sambamba index ~/tmp/igv/glucose/2CC.2.mouse.ch12.bam &
+sambamba index ~/tmp/igv/glucose/2CC.3.mouse.ch12.bam &
+sambamba index ~/tmp/igv/glucose/2CC.In.mouse.ch12.bam &
+sambamba index ~/tmp/igv/glucose/20CC.1.mouse.ch12.bam &
+sambamba index ~/tmp/igv/glucose/20CC.2.mouse.ch12.bam &
+sambamba index ~/tmp/igv/glucose/20CC.3.mouse.ch12.bam &
+sambamba index ~/tmp/igv/glucose/20CC.In.mouse.ch12.bam &
+
+````
+
+- Check-1
+```R
+       seqnames              ranges strand |      Conc  Conc_2CC Conc_20CC      Fold   p-value       FDR
+          <Rle>           <IRanges>  <Rle> | <numeric> <numeric> <numeric> <numeric> <numeric> <numeric>
+   605       12   80207283-80207424      * |      3.13     -0.11      4.05     -4.16  3.45e-08  0.000103
+```
+
+![image](https://user-images.githubusercontent.com/3407502/65151138-654d9200-da1d-11e9-87b1-601dd03bb9e3.png)
