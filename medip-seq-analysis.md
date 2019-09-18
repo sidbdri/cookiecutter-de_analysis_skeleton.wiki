@@ -16,7 +16,7 @@ It seems that the 4 mismatches/10 mismatches gave the best results, thus we choo
 - [DIFFBIND](https://bioconductor.org/packages/release/bioc/vignettes/DiffBind/inst/doc/DiffBind.pdf). I received a pervious used [script](https://github.com/sidbdri/glucose_epigenetics/tree/medip_seq/medipseq/meta_data/igmm_dipseqscripts) from igmm and developed our own script on top of the igmm script.
 
 ### General workflow (20CC vs 2CC mouse as exmaple)
-- 1.Reading in the peaksets (MACS results)
+- 1. Reading in the peaksets (MACS results)
 ![image](https://user-images.githubusercontent.com/3407502/65144319-054fef00-da0f-11e9-9e7f-748eff3f5067.png)
 
 This shows how many peaks are in each peakset, as well as (in the first line) the total number of unique peaks after merging overlapping ones (11072). Default binding matrix of 6 samples by the 2999 sites that overlap in at least two of the samples.
@@ -25,7 +25,7 @@ This shows how many peaks are in each peakset, as well as (in the first line) th
 
 a correlation heatmap gives an initial clustering of the samples using the cross-correlations of each row of the binding matrix. Note the 2CC samples peaksets are more consistency across replicates than the 20CC samples.
 
-- 2.Counting reads
+- 2. Counting reads
 
 A new column has been added, called FRiP, which stands for Fraction of Reads in Peaks. This
 is the proportion of reads for that sample that overlap a peak in the consensus peakset, and
@@ -37,11 +37,11 @@ We can also plot a new correlation heatmap based on the affinity scores.
 ![image](https://user-images.githubusercontent.com/3407502/65145693-09c9d700-da12-11e9-8044-b4bd69421d30.png)
 
 
-- 3.Establishing a contrast
+- 3. Establishing a contrast
 
 ![image](https://user-images.githubusercontent.com/3407502/65145847-65946000-da12-11e9-9345-e522f5839f00.png)
 
-- 4.Performing the differential analysis
+- 4. Performing the differential analysis
 
 23 of the 2999 sites are identified as being significantly differentially bound (DB) using the default threshold of FDR <= 0.05 by EDGER, while none DB found by DESEQ2. 
 ![image](https://user-images.githubusercontent.com/3407502/65146032-db98c700-da12-11e9-84c3-4dc6b7b8184b.png)
@@ -49,7 +49,7 @@ We can also plot a new correlation heatmap based on the affinity scores.
 Using only the differentially bound sites (23 sites), samples are clustered better than using the 2999 sites.
 ![image](https://user-images.githubusercontent.com/3407502/65146424-ab9df380-da13-11e9-8859-151e6d9a032f.png)
 
-- 5.Retrieving the differentially bound sites
+- 5. Retrieving the differentially bound sites
 
 The value columns show the mean read concentration over all the samples (the default calculation uses log2 normalized ChIP read counts with control read counts subtracted) and the mean concentration over the first (2CC) group and second (20CC) group. The Fold column shows the difference in mean concentrations between the two groups (Conc_2CC- Conc_20CC), with a positive value indicating increased binding affinity in the 2CC group and a negative value indicating increased binding affinity in the 20CC group. The final two columns give confidence measures for identifying these sites as differentially bound, with a raw p-value and a multiple-testing corrected FDR in the final column.
 ![image](https://user-images.githubusercontent.com/3407502/65146571-15b69880-da14-11e9-855a-ebc0f071de18.png)
