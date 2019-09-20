@@ -13,9 +13,12 @@ It seems that the 4 mismatches/10 mismatches gave the best results, thus we choo
 - [MACS](https://github.com/taoliu/MACS)
 
 ## 3. Differential binding analysis
-- [DIFFBIND](https://bioconductor.org/packages/release/bioc/vignettes/DiffBind/inst/doc/DiffBind.pdf). I received a pervious used [script](https://github.com/sidbdri/glucose_epigenetics/tree/medip_seq/medipseq/meta_data/igmm_dipseqscripts) from igmm and developed our own script on top of the igmm script.
 
-  - some [discussion](https://support.bioconductor.org/p/79725/) RE using EDGER or DESEQ2 in DIFFBIND
+<details><summary> DIFFBIND </summary>
+
+[DIFFBIND](https://bioconductor.org/packages/release/bioc/vignettes/DiffBind/inst/doc/DiffBind.pdf). I received a pervious used [script](https://github.com/sidbdri/glucose_epigenetics/tree/medip_seq/medipseq/meta_data/igmm_dipseqscripts) from igmm and developed our own script on top of the igmm script.
+
+some [discussion](https://support.bioconductor.org/p/79725/) RE using EDGER or DESEQ2 in DIFFBIND
 
 ### General workflow (20CC vs 2CC mouse as exmaple)
 - 1. Reading in the peaksets (MACS results)
@@ -115,3 +118,61 @@ sambamba index ~/tmp/igv/glucose/20CC.In.mouse.ch12.bam &
 ![image](https://user-images.githubusercontent.com/3407502/65151555-3be13600-da1e-11e9-8e55-a3693dc5799a.png)
 
 ![image](https://user-images.githubusercontent.com/3407502/65152942-cd51a780-da20-11e9-96c3-3e18c87a6ac7.png)
+
+</details>
+
+<details><summary> MEDIPS </summary>
+
+[MEDIPS](https://bioconductor.org/packages/release/bioc/vignettes/MEDIPS/inst/doc/MEDIPS.pdf) adresses the following aspects in the context of quantitative sequencing data analysis:
+- calculating genome wide signal densities at a user specified resolution (counts, rpkm),
+- calculating differential coverage comparing two groups of samples,
+- estimating the reproducibility for obtaining full genome short read coverage profiles
+(saturation analysis),
+- correcting for copy number variations present in the genomic background of the samples
+based on Input samples (if available),
+- export of raw and normalized data as Wiggle files for visualization in common genome
+browsers (e.g. the UCSC genome browser).
+
+In addition, MEDIPS provides the following MeDIP/MBD-seq specific functionalities:
+
+- analyzing the coverage of genome wide DNA sequence patterns (e.g. CpGs) by the
+given short reads (or their mapping results, respectively),
+- calculating a CpG enrichment factor as a quality control for MeDIP/MBD specific
+immunoprecipitation,
+- calculating genome wide sequence pattern densities (e.g. CpGs) at a user specified
+resolution and export as wiggle track,
+- plotting of calibration plots as a data quality check and for a visual inspection of the
+dependency between local sequence pattern (e.g. CpG) densities and MeDIP/MBD
+signals,
+- normalization of MeDIP-seq data with respect to local sequence pattern (e.g. CpG)
+densities (rms, relative methylation score).
+
+MEDIPS starts where the mapping tools stop (BAM or BED files) and can be used for any
+genome of interest. In case a genome of interest is not available as a BSgenome package
+but the sequence of the genome is available, a custom BSgenome package can be generated,
+please see the "How to forge a BSgenome data package" manual of the BSgenome package.
+
+</details>
+
+
+RE peaksite/window detection:
+
+- DIFFBIND have a 're-center/trim' process to defind the peaksite:
+
+> Once a consensus peakset has been derived, DiffBind can use the
+supplied sequence read files to count how many reads overlap each interval for each
+unique sample. The peaks in the consensus peakset may be re-centered and trimmed
+based on calculating their summits (point of greatest read overlap) in order to provide
+more standardized peak intervals. The final result of counting is a binding affinity matrix
+containing a (normalized) read count for each sample at every potential binding site.
+
+- MEDIPS required an arbitrarily user-defined window size:
+
+> The genome will be divided into adjacent windows of length X and all further calculations
+(short read coverage, differential coverage between conditions etc.) will be applied to these
+windows. There is no general recommendation for the window size, because different DNA
+enrichment experiments can have different resolutions. Smaller window sizes may lose some
+statistical power due to smaller sequencing counts per window. The choice of an appropriate
+window size will depend on the available sequencing depth, the expected resolution of the
+experiment, and on the memory and runtime requirements (the smaller the window size, the
+higher the memory requirements and the bigger the result table).
