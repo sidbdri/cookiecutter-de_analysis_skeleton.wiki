@@ -123,6 +123,8 @@ sambamba index ~/tmp/igv/glucose/20CC.In.mouse.ch12.bam &
 
 <details><summary> MEDIPS </summary>
 
+The script can be found [here](https://github.com/sidbdri/glucose_epigenetics/blob/medip_seq/medipseq/medips.R)
+
 [MEDIPS](https://bioconductor.org/packages/release/bioc/vignettes/MEDIPS/inst/doc/MEDIPS.pdf) adresses the following aspects in the context of quantitative sequencing data analysis:
 - calculating genome wide signal densities at a user specified resolution (counts, rpkm),
 - calculating differential coverage comparing two groups of samples,
