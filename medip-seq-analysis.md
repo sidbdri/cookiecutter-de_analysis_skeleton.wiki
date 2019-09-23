@@ -30,7 +30,7 @@ This shows how many peaks are in each peakset, as well as (in the first line) th
 
 a correlation heatmap gives an initial clustering of the samples using the cross-correlations of each row of the binding matrix. Note the 2CC samples peaksets are more consistency across replicates than the 20CC samples. 
 
-Question: do we really want to use 20CC as a base condition?
+**Question: do we really want to use 20CC as a base condition?**
 
 - 2. Counting reads
 
