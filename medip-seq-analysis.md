@@ -120,8 +120,11 @@ sambamba index ~/tmp/igv/glucose/20CC.In.mouse.ch12.bam &
 ![image](https://user-images.githubusercontent.com/3407502/65152942-cd51a780-da20-11e9-96c3-3e18c87a6ac7.png)
 
 
-After Owen checked the peak calling result, the top-peak identified by MACS2 looks a bit suspicious. We decided to implement some QC check on the peaksets. [ChIPQC](http://bioconductor.org/packages/release/bioc/html/ChIPQC.html) is mentioned in the DiffBind documentation, thus we proceed to try it out.
+After Owen checked the peak calling result, the top-peak identified by MACS2 looks a bit suspicious.
 
+-  We decided to implement some QC check on the peaksets. [ChIPQC](http://bioconductor.org/packages/release/bioc/html/ChIPQC.html) is mentioned in the DiffBind documentation, thus we proceed to try it out.
+
+- We also want to look into the distribution of the reads, as Owen saw reads being assigned densely in very short region. We want to know how the reads are distributed along the genomes. 
 
 
 
