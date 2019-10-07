@@ -213,3 +213,25 @@ statistical power due to smaller sequencing counts per window. The choice of an 
 window size will depend on the available sequencing depth, the expected resolution of the
 experiment, and on the memory and runtime requirements (the smaller the window size, the
 higher the memory requirements and the bigger the result table).
+
+
+
+
+
+---
+We want to know the distribution of the reads along the genome, to make sure that it is NOT the case where 
+most of the reads are in only a few regions.
+
+We checked the 20PA as an example, which contains 15m(15255084) reads in total in the mapped bam file. The read
+dist can be found [here](https://slack-files.com/TMVEWLGNN-FNR1HEBCH-33175268a5). Some column note:
+__sbb__: sambmaba count for the region from the mapped bam file.
+__sbbcum__: sambmaba count cumulative sum. 
+
+The peak count is different to sambamba count, this is partly because the reads are expended to 300bp with a defined peak windows size set to 200. This will result in the reads being counted cross windows for multiple times, thus explain the "peak count > sambamba count". However, I FAIL to find out an explanation for the cases when "peak count < sambamba count".
+
+Owen:
+"So - while the first 15 or so regions take up ~1.5 million reads, the next 5000 only take up another ~0.75 million. I think this means that it's not the case that just a few regions are swallowing all the reads."
+
+---
+We decided to look into published MeDIP studies as a QC check of our data/scripts.
+
