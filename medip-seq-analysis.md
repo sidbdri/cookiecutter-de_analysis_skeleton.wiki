@@ -2,6 +2,7 @@ This is a wiki to keep track of what I did to develop the medip-seq analysis scr
 
 The scripts are based on the [glucose project](https://github.com/sidbdri/glucose_epigenetics). 
 
+[This](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6625966/) paper helps me understand the sample setup for MeDip (Dip/Control/Input/IgG).
 
 
 ## 1. Sargasso 
@@ -234,4 +235,40 @@ Owen:
 
 ---
 We decided to look into published MeDIP studies as a QC check of our data/scripts.
+
+I did a search at [geo](https://www.ncbi.nlm.nih.gov/gds)
+```bash
+MeDIP[All Fields] AND "Mus musculus"[porgn] AND "published last year"[Filter] AND igG[All Fields]
+```
+There are not many MeDIP papers, and the earlier paper doesn't have the same experimental set up as ours, for example:
+[this](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE79543) and [this](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE71866) don't have the igG control.
+
+
+I am going to exam data from [this](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE105006) paper.
+the data can be found [here](https://www.ncbi.nlm.nih.gov/Traces/study/?acc=PRJNA414413)
+```bash
+GSM2813889	WT mouse ES cells 6mA DIP
+GSM2813890	WT mouse ES cells control IgG DIP
+GSM2835738	WT-input
+
+GSM2835739	KO-input
+GSM2835740	WT-IgG
+GSM2835741	KO-IgG
+GSM2835742	WT-Asxl1
+GSM2835743	KO-Asxl1
+GSM2835744	WT-BAP1
+GSM2835745	KO-BAP1
+GSM2835746	WT-H2AK119Ub
+GSM2835747	KO-H2AK119Ub
+GSM2835748	WT-O-NAcGlc
+GSM2835749	KO-O-NAcGlc
+GSM2868399	RNA-seq-WT1
+GSM2868400	RNA-seq-WT2
+GSM2868401	RNA-seq-KO1
+GSM2868402	RNA-seq-KO2
+GSM3473463	MPND_WT_ChIP
+GSM3473464	MPND_KO_ChIP
+
+```
+
 
