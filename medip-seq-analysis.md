@@ -236,6 +236,7 @@ Owen:
 ---
 We decided to look into published MeDIP studies as a QC check of our data/scripts.
 
+<del>
 I did a search at [geo](https://www.ncbi.nlm.nih.gov/gds)
 ```bash
 MeDIP[All Fields] AND "Mus musculus"[porgn] AND "published last year"[Filter] AND igG[All Fields]
@@ -243,14 +244,12 @@ MeDIP[All Fields] AND "Mus musculus"[porgn] AND "published last year"[Filter] AN
 There are not many MeDIP papers, and the earlier paper doesn't have the same experimental set up as ours, for example:
 [this](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE79543) and [this](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE71866) don't have the igG control.
 
-
-I am going to exam data from [this](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE105006) paper.
-the data can be found [here](https://www.ncbi.nlm.nih.gov/Traces/study/?acc=PRJNA414413)
+I am going to exam data from [this](https://www.sciencedirect.com/science/article/pii/S1097276519302229) paper.
+the data can be found [here](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE105006), with the [SRR runner](https://www.ncbi.nlm.nih.gov/Traces/study/?acc=PRJNA414413)
 ```bash
 GSM2813889	WT mouse ES cells 6mA DIP
 GSM2813890	WT mouse ES cells control IgG DIP
 GSM2835738	WT-input
-
 GSM2835739	KO-input
 GSM2835740	WT-IgG
 GSM2835741	KO-IgG
@@ -270,5 +269,15 @@ GSM3473463	MPND_WT_ChIP
 GSM3473464	MPND_KO_ChIP
 
 ```
+</del>
+
+As it is hard to find a published paper with Input and IgG samples, I take a look again in the igmm script. It seems that we only need either Input OR IgG as a control. The IgG is not used in either DiffBind nor MEDIPS package! It was used by MACS2 in the igmm script but the output is never used. 
+
+It is suggested that we need either IgG or input, not both.  Some reference can be found [here(page 6)](https://biohpc.cornell.edu/lab/doc/CHIPseq_workshop_20160516_lecture1.pdf) and [the graph here](https://link.springer.com/protocol/10.1007/978-1-4939-2754-8_6). 
+
+[This](https://www.nature.com/articles/ni.2117) review paper seems to suggest Input is a better control than IgG, which is also discussed [here](https://www.biostars.org/p/15817/).
+
+Base on the above, I gave up trying to find a paper with data contains both Input and IgG. 
 
 
+We decided to proceed with [this paper](https://academic.oup.com/cercor/article/27/8/4166/3746073). The data is accessible [here](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE90509).
