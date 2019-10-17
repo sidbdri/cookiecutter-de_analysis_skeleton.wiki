@@ -82,7 +82,8 @@ I tried removing the wired samples from the test ('10Hz_stim-1' and '10Hz_contra
 
 </details>
 
-<details><summary> following Arc and Fos </summary>
+# follow_Arc_Fos 
+<details><summary>following Arc and Fos </summary>
 Zoeb gave me two genes(Arc and Fos) to follow which are expected to have higher expression in the stim samples
 - 10Hz_contra-3 sample seems to have a higher expression of the two genes which is not what we are expected?
 - I **DIDN'T** observe a consistent higher express in the simulated samples.
