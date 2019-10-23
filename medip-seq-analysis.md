@@ -281,3 +281,15 @@ Base on the above, I gave up trying to find a paper with data contains both Inpu
 
 
 We decided to proceed with [this paper](https://academic.oup.com/cercor/article/27/8/4166/3746073). The data is accessible [here](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE90509).
+
+The key observations from the paper to check:
+- In this study we depolarized mature hippocampal neurons in vitro using KCl and revealed increased release not only of brain-derived neurotrophic factor (BDNF) but also of transforming growth factor beta (TGFB).
+- Neuronal activity together with BDNF and TGFB controls transcription of DNA modifying enzymes specifically members of the DNA-damage-inducible (Gadd) family, Gadd45a, Gadd45b, and Gadd45g.
+- MeDIP followed by massive parallel sequencing and transcriptome analyses revealed less DNA methylation upon KCl treatment.
+- Psychiatric disorder-related genes, namely Tshz1, Foxn3, Jarid2, Per1, Map3k5, and Arc are transcriptionally activated and demethylated upon neuronal activation.
+
+Check the test start from:
+>KCl treatment led to changes in express
+
+Oh nooo....
+> Together these data indicated that depolarization did not change DNA methylation on a large-scale at CpG islands.
