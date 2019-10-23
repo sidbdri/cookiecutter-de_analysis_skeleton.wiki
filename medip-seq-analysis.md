@@ -293,3 +293,5 @@ Check the test start from:
 
 Oh nooo....
 > Together these data indicated that depolarization did not change DNA methylation on a large-scale at CpG islands.
+
+It seems that they used nontreated_vs_Input and found 1944 differentially methylated genomic regions. Then they use KCL_vs_Input and found that 89.7% of the 1944 differentially methylated loci had decreased methylation levels. They did not observe any obvious 'peak' when doing nontreated_vs_Input VS KLC_vs_Input.
