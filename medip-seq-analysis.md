@@ -428,7 +428,13 @@ Untreated_3    Untreated 3 macs
 6  1  3264081  3264348 0.06049781
 
 This corresponse the macs2 output file as below. The 7th column of the output file(p-value) is normalized by max 
-(pv.normalize function in diffbind: res <- peaks[, pCol]/max(peaks[, pCol]) ) as in the 3rd column in the above table.
+(pv.normalize function in diffbind: res <- peaks[, pCol]/max(peaks[, pCol]) ) as in the 3rd column in the above table. The wired header line of the above is due to a hardcode __header__ parameter in the pv.macs function, which read the first peak as header.
+
+pv.macs = function(fn){
+    data = read.table(fn,blank.lines.skip=T,header=T)
+    res  = pv.peaksort(data)
+    return(res)
+}
 
 (glucose_epigenetics) xinhe@sidbdri ➜  peakcalling git:(master) ✗ head MeDIP_Hippocampal_neurons_4h_KCL_rep1_CTR_peaks.broadPeak
 1	3026860	3027250	MeDIP_Hippocampal_neurons_4h_KCL_rep1_CTR_peak_1	69	.	5.60089	9.04016	6.99878
