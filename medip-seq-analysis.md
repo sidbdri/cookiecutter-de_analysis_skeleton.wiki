@@ -15,6 +15,88 @@ It seems that the 4 mismatches/10 mismatches gave the best results, thus we choo
 - [ref1](https://hbctraining.github.io/Intro-to-ChIPseq/lessons/05_peak_calling_macs.html)
 - [poisson dist](https://towardsdatascience.com/the-poisson-distribution-and-poisson-process-explained-4e2cb17d459)
 
+<details><summary> </summary>
+
+- Workflow:
+
+![image](https://user-images.githubusercontent.com/3407502/67945169-2858eb80-fbd6-11e9-8576-c90dae00c357.png)
+
+- [Fragment size (d):](https://journals.plos.org/plosone/article/figures?id=10.1371/journal.pone.0011471)
+
+![image](https://user-images.githubusercontent.com/3407502/67946747-e631a900-fbd9-11e9-999e-70888c153bbe.png)
+
+
+-  broad peaks or broad domains (i.e. histone modifications that cover entire gene bodies) or narrow peaks (i.e. a transcription factor binding). Narrow peaks are easier to detect as we are looking for regions that have higher amplitude and are easier to distinguish from the background, compared to broad or dispersed marks. There are also ‘mixed’ binding profiles which can be hard for algorithms to discern. An example of this is the binding properties of PolII, which binds at promotor and across the length of the gene resulting in mixed signals (narrow and broad).
+
+- MACS workflow:
+
+![image](https://user-images.githubusercontent.com/3407502/67945617-4115d100-fbd7-11e9-8ef9-4f275dd8e897.png)
+
+ - Removing redundancy(reads with the same coordination and the same strand)
+
+   - Why worry about duplicates?
+
+Reads with the same start position are considered duplicates. These duplicates can arise from experimental artefacts, but can also contribute to genuine ChIP-signal.
+
+   - The bad kind of duplicates: 
+
+If initial starting material is low this can lead to overamplification of this material before sequencing. Any biases in PCR will compound this problem and can lead to artificially enriched regions. Also blacklisted (repeat) regions with ultra high signal will also be high in duplicates. Masking these regions prior to analysis can help remove this problem.
+
+   - The good kind of duplicates: 
+
+You can expect some biological duplicates with ChIP-seq since you are only sequencing a small part of the genome. This number can increase if your depth of coverage is excessive or if your protein only binds to few sites. If there are a good proportion of biological dupicates, removal can lead to an underestimation of the ChIP signal.
+
+   - The take-home:
+
+     - Consider your enrichment efficiency and sequencing depth. Try to discriminate via genome browser of your non-deduplicated data. Bona fide peaks will have multiple overlapping reads with offsets, while samples with only PCR duplicates will stack up perfectly without offsets. A possible solution to distinguishing biological duplicate from PCR artifact would be to include UMIs into your experimental setup.
+     - Retain duplicates for differential binding analysis.
+     - If you are expecting binding in repetitive regions, use paired-end sequencing and keep duplicates.
+     - Otherwise, best practice is to remove duplicates prior to peak calling.
+
+- Modelling the shift size
+
+![image](https://user-images.githubusercontent.com/3407502/67953522-319e8400-fbe7-11e9-81d4-8fcafaca3aa2.png)
+
+MACS randomly samples 1,000 of these high-quality peaks (regions with tags more than m-fold enriched relative to a random tag genome distribution), separates their positive and negative strand tags, and aligns them by the midpoint between their centres. The distance between the modes of the two peaks in the alignment is defined as 'd' and represents the estimated fragment length. MACS shifts all the tags by d/2 toward the 3’ ends to the most likely protein-DNA interaction sites. These shift all the reads in a region toward the centre by d/2.
+
+- Scaling libraries
+
+For experiments in which sequence depth differs between input and treatment samples, MACS linearly scales the total control tag count to be the same as the total ChIP tag count. The default behaviour is for the larger sample to be scaled down.
+
+- Effective genome length
+
+![image](https://user-images.githubusercontent.com/3407502/67953937-f81a4880-fbe7-11e9-9308-1a0436512bf1.png)
+
+To calculate λBG from tag count, MAC2 requires the effective genome size or the size of the genome that is mappable. Mappability is related to the uniqueness of the k-mers at a particular position the genome. Low-complexity and repetitive regions have low uniqueness, which means low mappability. Therefore we need to provide the effective genome length to correct for the loss of true signals in low-mappable regions.
+
+- Peak detection
+
+After MACS shifts every tag by d/2, it then slides across the genome using a window size of 2d to find candidate peaks. The tag distribution along the genome can be modeled by a Poisson distribution. The Poisson is a one parameter model, where the parameter λ is the expected number of reads in that window.
+
+![image](https://user-images.githubusercontent.com/3407502/67942830-a619f880-fbd0-11e9-9173-a8ca097e37cb.png)
+
+Instead of using a uniform λ estimated from the whole genome, MACS uses a dynamic parameter, λlocal, defined for each candidate peak. The lambda parameter is estimated from the control sample and is deduced by taking the maximum value across various window sizes: λlocal = max(λBG, λ1k, λ5k, λ10k). **For this reason, it is not always obvious to interpret the fold change when looking in IGV on a particular region.**
+
+Overlapping enriched peaks are merged, and each tag position is extended ‘d’ bases from its center. The location in the peak with the highest fragment pileup, hereafter referred to as the summit, is predicted as the precise binding location. The ratio between the ChIP-seq tag count and λlocal is reported as the fold enrichment.
+
+A region is considered to have a significant tag enrichment if the p-value < 10e-5 (this can be changed from the default). This is a Poisson distribution p-value based on λ.
+
+For example, if the λ=10 (blue line above), and we observed 15 reads in this windows, then 
+ℙ(X>=15)=1-(ℙ(X=0)+ℙ(X=1)+ ... + ℙ(X=15))
+```R
+> 1-sum(dpois(0:15,lambda=10))
+[1] 0.0487404
+```
+
+- Estimation of false discovery rate
+
+
+
+</details>
+
+
+
+
 ## 3. Differential binding analysis
 
 <details><summary> DIFFBIND </summary>
