@@ -11,11 +11,12 @@ It seems that the 4 mismatches/10 mismatches gave the best results, thus we choo
 
 
 ## 2. Peak calling
-- [MACS](https://github.com/taoliu/MACS)
-- [ref1](https://hbctraining.github.io/Intro-to-ChIPseq/lessons/05_peak_calling_macs.html)
-- [poisson dist](https://towardsdatascience.com/the-poisson-distribution-and-poisson-process-explained-4e2cb17d459)
 
-<details><summary> </summary>
+<details><summary> MACS2 </summary>
+
+[MACS](https://github.com/taoliu/MACS) can be found here.
+
+The following MACS description is base on [this](https://hbctraining.github.io/Intro-to-ChIPseq/lessons/05_peak_calling_macs.html) post, also reference of [poisson dist](https://towardsdatascience.com/the-poisson-distribution-and-poisson-process-explained-4e2cb17d459). 
 
 - Workflow:
 
@@ -106,6 +107,13 @@ For example, if the λ=10 (blue line above), and we observed 15 reads in this wi
 some [discussion](https://support.bioconductor.org/p/79725/) RE using EDGER or DESEQ2 in DIFFBIND
 
 ### General workflow (20CC vs 2CC mouse as exmaple)
+- read peak
+- between sample, merge overlapping reads to consensus peaksets
+- re-count the number of reads fall into consensus peaksets
+- add contrast of samples (conditions, wild-types)
+- differential analysis
+
+
 - 1. Reading in the peaksets (MACS results)
 ![image](https://user-images.githubusercontent.com/3407502/65144319-054fef00-da0f-11e9-9e7f-748eff3f5067.png)
 
@@ -372,6 +380,7 @@ The key observations from the paper to check:
 - MeDIP followed by massive parallel sequencing and transcriptome analyses revealed less DNA methylation upon KCl treatment.
 - Psychiatric disorder-related genes, namely Tshz1, Foxn3, Jarid2, Per1, Map3k5, and Arc are transcriptionally activated and demethylated upon neuronal activation.
 
+<del>
 Check the test start from:
 >KCl treatment led to changes in express
 
@@ -379,3 +388,78 @@ Oh nooo....
 > Together these data indicated that depolarization did not change DNA methylation on a large-scale at CpG islands.
 
 It seems that they used nontreated_vs_Input and found 1944 differentially methylated genomic regions. Then they use KCL_vs_Input and found that 89.7% of the 1944 differentially methylated loci had decreased methylation levels. They did not observe any obvious 'peak' when doing nontreated_vs_Input VS KLC_vs_Input.
+</del>
+---
+Going to check if we can identify DB around the below genes:
+
+![image](https://user-images.githubusercontent.com/3407502/67478610-495c9200-f654-11e9-8a3f-8105e756e5d6.png)
+
+
+```R
+#read peak
+#between sample, merge overlapping reads to consensus peaksets
+#re-count the number of reads fall into consensus peaksets
+#add contrast of samples (conditions, wild-types)
+#differential analysis
+> DBdata <- dba(sampleSheet=sample_data)
+KCL_1    KLC 1 macs
+KCL_2    KLC 2 macs
+KCL_3    KLC 3 macs
+Untreated_1    Untreated 1 macs
+Untreated_2    Untreated 2 macs
+Untreated_3    Untreated 3 macs
+> DBdata
+#This shows the number of peaks identified by MACS2
+6 Samples, 142800 sites in matrix (189729 total):
+           ID Treatment Replicate Caller Intervals
+1       KCL_1       KLC         1   macs    126656
+2       KCL_2       KLC         2   macs    103086
+3       KCL_3       KLC         3   macs     67795
+4 Untreated_1 Untreated         1   macs    134986
+5 Untreated_2 Untreated         2   macs    131998
+6 Untreated_3 Untreated         3   macs    128671
+> DBdata$peaks[[1]] %>% head
+  X1 X3026860 X3027250   X5.60089
+1  1  3031360  3031756 0.06182934
+2  1  3052613  3053271 0.13878511
+3  1  3147636  3148340 0.05383925
+4  1  3150761  3151298 0.14141157
+5  1  3155895  3156217 0.11081274
+6  1  3264081  3264348 0.06049781
+
+This corresponse the macs2 output file as below. The 7th column of the output file(p-value) is normalized by max 
+(pv.normalize function in diffbind: res <- peaks[, pCol]/max(peaks[, pCol]) ) as in the 3rd column in the above table.
+
+(glucose_epigenetics) xinhe@sidbdri ➜  peakcalling git:(master) ✗ head MeDIP_Hippocampal_neurons_4h_KCL_rep1_CTR_peaks.broadPeak
+1	3026860	3027250	MeDIP_Hippocampal_neurons_4h_KCL_rep1_CTR_peak_1	69	.	5.60089	9.04016	6.99878
+1	3031360	3031756	MeDIP_Hippocampal_neurons_4h_KCL_rep1_CTR_peak_2	53	.	4.78046	7.31870	5.37164
+1	3052613	3053271	MeDIP_Hippocampal_neurons_4h_KCL_rep1_CTR_peak_3	227	.	10.73045	25.15852	22.75446
+1	3147636	3148340	MeDIP_Hippocampal_neurons_4h_KCL_rep1_CTR_peak_4	47	.	4.16269	6.61600	4.71601
+1	3150761	3151298	MeDIP_Hippocampal_neurons_4h_KCL_rep1_CTR_peak_5	240	.	10.93352	26.45856	24.00992
+1	3155895	3156217	MeDIP_Hippocampal_neurons_4h_KCL_rep1_CTR_peak_6	150	.	8.56771	17.36506	15.01696
+1	3264081	3264348	MeDIP_Hippocampal_neurons_4h_KCL_rep1_CTR_peak_7	55	.	4.67751	7.47025	5.50896
+1	3274143	3274747	MeDIP_Hippocampal_neurons_4h_KCL_rep1_CTR_peak_8	113	.	7.07449	13.52404	11.34062
+1	3275671	3276296	MeDIP_Hippocampal_neurons_4h_KCL_rep1_CTR_peak_9	144	.	8.29821	16.76602	14.46562
+1	3278816	3279081	MeDIP_Hippocampal_neurons_4h_KCL_rep1_CTR_peak_10	65	.	5.47590	8.55227	6.50553
+```
+
+Not much corelation between samples, they are using different peaks from MACS2.
+
+![image](https://user-images.githubusercontent.com/3407502/67967373-69b0c180-fbfd-11e9-8e6a-20649f0b4fd8.png)
+
+```R
+```
+
+
+
+
+
+We need to find out the consensus peak count matrix first. 
+
+
+
+- Jarid2
+
+The location of this gene shown in the graph is in another gene __Dtnbp1__. 
+
+![image](https://user-images.githubusercontent.com/3407502/67960347-01a8ae00-fbf2-11e9-835f-fed81ef96b91.png)
