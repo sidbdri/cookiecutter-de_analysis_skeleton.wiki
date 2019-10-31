@@ -12,8 +12,8 @@ It seems that the 4 mismatches/10 mismatches gave the best results, thus we choo
 
 ## 2. Peak calling
 - [MACS](https://github.com/taoliu/MACS)
-https://hbctraining.github.io/Intro-to-ChIPseq/lessons/05_peak_calling_macs.html
-https://towardsdatascience.com/the-poisson-distribution-and-poisson-process-explained-4e2cb17d459
+- [ref1](https://hbctraining.github.io/Intro-to-ChIPseq/lessons/05_peak_calling_macs.html)
+- [poisson dist](https://towardsdatascience.com/the-poisson-distribution-and-poisson-process-explained-4e2cb17d459)
 
 ## 3. Differential binding analysis
 
