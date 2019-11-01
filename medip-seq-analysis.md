@@ -577,6 +577,44 @@ We need to find out the consensus peak count matrix first.
 5   1 3155877 3156217    56    33    20          35          58          70
 6   1 3264079 3264383     1     1     1           1           1           3
 
+```
+
+DiffBind use a C function 'croi_count_reads' to read in the count. I am able to re-create the count with bedtool. The number MORE OR LESS the same but I cannot explain the slightly different(a few reads difference).
+
+```R
+Browse[7]> head(counts,100)
+  [1]  52 168  98 145  70  21 270 238  49 149 122  86   4 139  20   2  59 225  74  16 564  62  19  49   8  15
+ [27]  17  18  11  12   6  34  92  10  37  18 171  92  18  70  10   6  13  33  44  63  28 113  63 130  97   7
+ [53]  32  88 156  38  52  58  66 121   4 105  63  45  11 108  11  58  50  71  54  41  46  91 668 214  69 241
+ [79]  59  16  24 142  85  31  25  17  51  87 301 181  72  19  31  60  30  75  83   8  19  22
+
+Browse[7]> intervals %>% head
+  CHR   START     END
+1   1 3031290 3031756
+2   1 3052607 3053306
+3   1 3147636 3148361
+4   1 3150761 3151315
+5   1 3155877 3156217
+6   1 3264079 3264383
+
+(glucose_epigenetics) xinhe@sidbdri ➜  peakcalling git:(master) ✗sambamba view -f bam -F 'mapping_quality >= 15 ' MeDIP_Hippocampal_neurons_4h_KCL_rep1.sorted.bam 1:3000000-4000000 > test.bam
+
+(glucose_epigenetics) xinhe@sidbdri ➜  peakcalling git:(master) ✗ cat <<EOT > region.bed
+1	3031290	3031756
+1	3052607	3053306
+1	3147636	3148361
+1	3150761	3151315
+1	3155877	3156217
+1	3264079	3264383
+EOT
+
+(glucose_epigenetics) xinhe@sidbdri ➜  peakcalling git:(master) ✗ bedtools coverage -a region.bed -b test.bam
+1	3031290	3031756	51	325	466	0.6974249
+1	3052607	3053306	168	685	699	0.9799714
+1	3147636	3148361	98	663	725	0.9144828
+1	3150761	3151315	118	549	554	0.9909747
+1	3155877	3156217	68	251	340	0.7382353
+1	3264079	3264383	20	304	304	1.0000000
 
 ```
 
