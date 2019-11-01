@@ -427,8 +427,10 @@ Untreated_3    Untreated 3 macs
 5  1  3155895  3156217 0.11081274
 6  1  3264081  3264348 0.06049781
 
-This corresponse the macs2 output file as below. The 7th column of the output file(p-value) is normalized by max 
-(pv.normalize function in diffbind: res <- peaks[, pCol]/max(peaks[, pCol]) ) as in the 3rd column in the above table. The wired header line of the above is due to a hardcode __header__ parameter in the pv.macs function, which read the first peak as header.
+This corresponds to the macs2 output file as below. The 7th column of the output file(p-value) 
+is normalized by max (pv.normalize function in diffbind: res <- peaks[, pCol]/max(peaks[, pCol]) )
+ as in the 3rd column in the above table. The wired header line of the above is due to a 
+hardcode __header__ parameter in the pv.macs function, which read the first peak as the header.
 
 pv.macs = function(fn){
     data = read.table(fn,blank.lines.skip=T,header=T)
@@ -449,19 +451,134 @@ pv.macs = function(fn){
 1	3278816	3279081	MeDIP_Hippocampal_neurons_4h_KCL_rep1_CTR_peak_10	65	.	5.47590	8.55227	6.50553
 ```
 
-Not much corelation between samples, they are using different peaks from MACS2.
+Not much correlation between samples, they are using different peaks from MACS2.
 
 ![image](https://user-images.githubusercontent.com/3407502/67967373-69b0c180-fbfd-11e9-8e6a-20649f0b4fd8.png)
 
 ```R
+# Merge peak is created SOMEHOW.
+> DBdata$merged %>% head
+     CHR   START     END
+[1,]   1 3031290 3031756
+[2,]   1 3052607 3053306
+[3,]   1 3147636 3148361
+[4,]   1 3150761 3151315
+[5,]   1 3155877 3156217
+[6,]   1 3264079 3264383
+
+# A called matrix indicates if there is a peak(row) in the sample(column) that overlap with the merged peak
+> DBdata_nocount$called %>% head
+     [,1] [,2] [,3] [,4] [,5] [,6]
+[1,]    1    0    0    1    1    1
+[2,]    0    0    0    0    0    1
+[3,]    1    1    0    1    1    1
+[4,]    1    1    1    1    1    1
+[5,]    1    1    1    1    1    1
+[6,]    1    1    1    1    1    1
+
+# By default, only merged peaks supported by more than 2 samples are kept.
+
+# This is the merged peak and the normalized(by max) score(macs p-value) of each sample.
+# The 0 indicated that the peak does not exist in that sample.
+> DBdata_nocount$binding %>% head
+  CHR   START     END      KCL_1      KCL_2      KCL_3 Untreated_1 Untreated_2 Untreated_3
+1   1 3031290 3031756 0.06182934 0.00000000 0.00000000  0.06002767  0.07340407  0.06230756
+2   1 3052607 3053306 0.13878511 0.15651084 0.00000000  0.15004356  0.13537356  0.17695826
+3   1 3147636 3148361 0.05383925 0.05908390 0.06564515  0.07669661  0.05969291  0.06740376
+4   1 3150761 3151315 0.14141157 0.15807191 0.13752608  0.13471454  0.14661812  0.20380860
+5   1 3155877 3156217 0.11081274 0.09592368 0.10018963  0.07852128  0.12243631  0.13399601
+6   1 3264079 3264383 0.06049781 0.00000000 0.00000000  0.06789532  0.00000000  0.09255426
+
 ```
 
+[The](https://www.biostars.org/p/91002/) default peak score for macs peaks is the "=-10*LOG10(pvalue)" value. It is normalised to a 0..1 scale by dividing the scores by the maximum score (so the max score gets a value of 1).
 
 
+```R
+# after running dba.count(DBdata)
+# the score is by default 
+# DBA_SCORE_TMM_MINUS_FULL	
+# TMM normalized (using edgeR), using ChIP read counts minus Control read counts and Full Library size
+> DBdata$binding%>%head
+  CHR   START     END      KCL_1      KCL_2      KCL_3 Untreated_1 Untreated_2 Untreated_3
+1   1 3031290 3031756  40.506705  60.506460  40.905218  39.3700527  67.5619671   53.899294
+2   1 3052607 3053306 134.684795 208.057300 146.090066 167.0826629 183.2502669  142.982850
+3   1 3147636 3148361  55.696720  59.444943  75.966834  71.0581440  49.9773455   64.379713
+4   1 3150761 3151315 132.659460 134.812638 132.941960 145.9572687 115.6882998  144.480053
+5   1 3155877 3156217  56.709387  35.030056  29.218013  33.6085816  53.6793711   52.402092
+6   1 3264079 3264383   1.012668   1.061517   1.460901   0.9602452   0.9255064    2.245804
 
+> DBdata_nocount$binding%>%head
+  CHR   START     END      KCL_1      KCL_2      KCL_3 Untreated_1 Untreated_2 Untreated_3
+1   1 3031290 3031756 0.06182934 0.00000000 0.00000000  0.06002767  0.07340407  0.06230756
+2   1 3052607 3053306 0.13878511 0.15651084 0.00000000  0.15004356  0.13537356  0.17695826
+3   1 3147636 3148361 0.05383925 0.05908390 0.06564515  0.07669661  0.05969291  0.06740376
+4   1 3150761 3151315 0.14141157 0.15807191 0.13752608  0.13471454  0.14661812  0.20380860
+5   1 3155877 3156217 0.11081274 0.09592368 0.10018963  0.07852128  0.12243631  0.13399601
+6   1 3264079 3264383 0.06049781 0.00000000 0.00000000  0.06789532  0.00000000  0.09255426
 
+>DBdata$peak[[1]] %>% head
+  Chr   Start     End      Score     RPKM Reads     cRPKM cReads
+1   1 3031290 3031756  40.506705 2.713609    52 0.6232741     12
+2   1 3052607 3053306 134.684795 5.844696   168 1.2049966     35
+3   1 3147636 3148361  55.696720 3.287137    98 1.4422133     43
+4   1 3150761 3151315 132.659460 6.364848   145 0.5766973     14
+5   1 3155877 3156217  56.709387 5.006669    70 0.9396774     14
+6   1 3264079 3264383   1.012668 1.679869    21 2.3407633     30
+
+> DBdata_nocount$peak[[1]] %>% head
+  X1 X3026860 X3027250   X5.60089
+1  1  3031360  3031756 0.06182934
+2  1  3052613  3053271 0.13878511
+3  1  3147636  3148340 0.05383925
+4  1  3150761  3151298 0.14141157
+5  1  3155895  3156217 0.11081274
+6  1  3264081  3264348 0.06049781
+
+```
+
+```R
+# This is the count matrix used to input deseq
+  KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3
+1    40    57    28          41          73          72
+2   133   196   100         174         198         191
+3    55    56    52          74          54          86
+4   131   127    91         152         125         193
+5    56    33    20          35          58          70
+6     1     1     1           1           1           3
+
+# The count is the Reads-cReads
+>DBdata$peak[[1]] %>% head
+  Chr   Start     End      Score     RPKM Reads     cRPKM cReads
+1   1 3031290 3031756  40.506705 2.713609    52 0.6232741     12
+2   1 3052607 3053306 134.684795 5.844696   168 1.2049966     35
+3   1 3147636 3148361  55.696720 3.287137    98 1.4422133     43
+4   1 3150761 3151315 132.659460 6.364848   145 0.5766973     14
+5   1 3155877 3156217  56.709387 5.006669    70 0.9396774     14
+6   1 3264079 3264383   1.012668 1.679869    21 2.3407633     30
+
+```
 We need to find out the consensus peak count matrix first. 
 
+```R
+# This is the count matrix used by deseq2
+> (count_matrix <- lapply(1:length(DBdata.count$peaks),function(x){
+  n=DBdata.count$class %>% colnames() %>% extract(x)
+  col<-c('Chr','Start','End',n)
+  DBdata.count$peaks[[x]] %>% as.data.frame() %>% dplyr::mutate(!!n:=ifelse(Reads-cReads>0,Reads-cReads,1)) %>% 
+    dplyr::select(!!!col)
+}) %>% reduce(left_join) ) %>% head
+
+  Chr   Start     End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3
+1   1 3031290 3031756    40    57    28          41          73          72
+2   1 3052607 3053306   133   196   100         174         198         191
+3   1 3147636 3148361    55    56    52          74          54          86
+4   1 3150761 3151315   131   127    91         152         125         193
+5   1 3155877 3156217    56    33    20          35          58          70
+6   1 3264079 3264383     1     1     1           1           1           3
+
+
+```
 
 
 - Jarid2
