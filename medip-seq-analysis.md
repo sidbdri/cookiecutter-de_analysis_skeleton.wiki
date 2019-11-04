@@ -390,10 +390,8 @@ Oh nooo....
 It seems that they used nontreated_vs_Input and found 1944 differentially methylated genomic regions. Then they use KCL_vs_Input and found that 89.7% of the 1944 differentially methylated loci had decreased methylation levels. They did not observe any obvious 'peak' when doing nontreated_vs_Input VS KLC_vs_Input.
 </del>
 ---
-Going to check if we can identify DB around the below genes:
 
-![image](https://user-images.githubusercontent.com/3407502/67478610-495c9200-f654-11e9-8a3f-8105e756e5d6.png)
-
+We want to figure how the DiffBind workout the count matrix for Deseq2
 
 ```R
 #read peak
@@ -566,16 +564,30 @@ We need to find out the consensus peak count matrix first.
   n=DBdata.count$class %>% colnames() %>% extract(x)
   col<-c('Chr','Start','End',n)
   DBdata.count$peaks[[x]] %>% as.data.frame() %>% dplyr::mutate(!!n:=ifelse(Reads-cReads>0,Reads-cReads,1)) %>% 
-    dplyr::select(!!!col)
-}) %>% reduce(left_join) ) %>% head
+    dplyr::select(!!!col,!!str_c('Reads_',n):=Reads,!!str_c('cReads_',n):=cReads)
+}) %>% reduce(left_join) %>% dplyr::select(Chr,Start,End,starts_with('K'),starts_with('U'),everything()) ) %>% head
 
-  Chr   Start     End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3
-1   1 3031290 3031756    40    57    28          41          73          72
-2   1 3052607 3053306   133   196   100         174         198         191
-3   1 3147636 3148361    55    56    52          74          54          86
-4   1 3150761 3151315   131   127    91         152         125         193
-5   1 3155877 3156217    56    33    20          35          58          70
-6   1 3264079 3264383     1     1     1           1           1           3
+  Chr   Start     End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3 Reads_KCL_1 cReads_KCL_1
+1   1 3031290 3031756    40    57    28          41          73          72          52           12
+2   1 3052607 3053306   133   196   100         174         198         191         168           35
+3   1 3147636 3148361    55    56    52          74          54          86          98           43
+4   1 3150761 3151315   131   127    91         152         125         193         145           14
+5   1 3155877 3156217    56    33    20          35          58          70          70           14
+6   1 3264079 3264383     1     1     1           1           1           3          21           30
+  Reads_KCL_2 cReads_KCL_2 Reads_KCL_3 cReads_KCL_3 Reads_Untreated_1 cReads_Untreated_1 Reads_Untreated_2
+1          71           14          42           14                54                 13                86
+2         236           40         139           39               212                 38               236
+3         106           50         101           49               121                 47               101
+4         143           16         106           15               167                 15               140
+5          49           16          35           15                50                 15                73
+6          30           34          23           33                30                 32                19
+  cReads_Untreated_2 Reads_Untreated_3 cReads_Untreated_3
+1                 13                90                 18
+2                 38               242                 51
+3                 47               149                 63
+4                 15               213                 20
+5                 15                90                 20
+6                 32                46                 43
 
 ```
 
@@ -617,6 +629,55 @@ EOT
 1	3264079	3264383	20	304	304	1.0000000
 
 ```
+
+
+Going to check if we can identify DB around the below genes:
+
+![image](https://user-images.githubusercontent.com/3407502/67478610-495c9200-f654-11e9-8a3f-8105e756e5d6.png)
+
+```R
+
+target<-list(Map3k5=c(10,20016388,20016782),
+             Arc=c(15,74680375,74680760),
+             Per1=c(11,69104453,69104945),
+             Jarid2=c(13,44925494,44926014),
+             Fixb3=c(12,99322581,99322939),
+             Tsgz1=c(18,84028935,84029299)
+)
+
+target %>% lapply(function(x){
+  count_matrix %>% as.data.frame %>% 
+    dplyr::filter(Chr==as.character(x[1])) %>%  
+    dplyr::filter(Start>x[2]-1000) %>% 
+    dplyr::filter(End<x[3]+1000)
+})
+
+$Map3k5
+  Chr    Start      End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3
+1  10 20016435 20016831    24    13    32          33          55          48
+
+$Arc
+  Chr    Start      End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3
+1  15 74680463 74680916    16    27     9          21          14          25
+
+$Per1
+  Chr    Start      End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3
+1  11 69104453 69104846    17    25    22          25          28          38
+
+$Jarid2
+  Chr    Start      End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3
+1  13 44925548 44926063    38    53    33          65          68          77
+
+$Fixb3
+  Chr    Start      End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3
+1  12 99322168 99322996    21    36    30          37          39          57
+
+$Tsgz1
+  Chr    Start      End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3
+1  18 84028800 84029484     2     8     8          23          14          17
+
+```
+
 
 
 - Jarid2
