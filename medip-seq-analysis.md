@@ -755,6 +755,136 @@ To check the top deseq results:
 5                56                 22                55                 22                51                 30
 
 ```
+
+We try to use the narrow peak but this does NOT look any better
+
+```R
+(tb <- res$KCL_vs_CTR$result_deseq2 %>% as.data.frame %>% 
+  tibble::rownames_to_column('id') %>% 
+  tidyr::separate(col='id',into=c('id','tmp'),sep='\\.') %>% 
+  mutate(id=sub(pattern='X',replacement = '',x = id)) %>% 
+  left_join(.,count_matrix %>% tibble::rownames_to_column('id'),by=c('id'='id')) ) %>% head(5)
+
+      id                tmp seqnames     start       end width strand Conc Conc_KLC Conc_Untreated  Fold  p.value      FDR   peak
+1 106120 ENSMUSG00000085593     chr4 151531393 151532687  1295      * 4.72     1.37           5.65 -4.28 1.44e-12 2.28e-07 106120
+2 100585 ENSMUSG00000038330     chr4  88631325  88631919   595      * 4.53    -0.12           5.50 -5.62 4.76e-10 3.76e-05 100585
+3 151446 ENSMUSG00000095467     chr9 115399978 115400556   579      * 4.13    -0.12           5.09 -5.21 1.34e-08 7.06e-04 151446
+4 114909 ENSMUSG00000045502     chr5 123855081 123855948   868      * 3.64    -0.12           4.59 -4.71 6.17e-07 2.44e-02 114909
+5  67326 ENSMUSG00000095035    chr17  87208624  87209674  1051      * 5.57     4.61           6.14 -1.53 1.47e-06 4.35e-02  67326
+             feature start_position end_position feature_strand insideFeature distancetoFeature shortestDistance fromOverlappingOrNearest
+1 ENSMUSG00000085593      151376470    151379582              +    downstream            154923           151811          NearestLocation
+2 ENSMUSG00000038330       88627320     88634411              -        inside              3086             2492          NearestLocation
+3 ENSMUSG00000095467      115411234    115411353              -    downstream             11375            10678          NearestLocation
+4 ENSMUSG00000045502      123863570    123865516              -    downstream             10435             7622          NearestLocation
+5 ENSMUSG00000095035       87184105     87184225              -      upstream            -24399            24399          NearestLocation
+  external_gene_name                                                           description Chr     Start       End KCL_1 KCL_2 KCL_3
+1      4930589P08Rik        RIKEN cDNA 4930589P08 gene [Source:MGI Symbol;Acc:MGI:1914998]   4 151531393 151532687     6     1     1
+2             C87499         expressed sequence C87499 [Source:MGI Symbol;Acc:MGI:2140706]   4  88631325  88631919     1     1     1
+3            Gm22243             predicted gene, 22243 [Source:MGI Symbol;Acc:MGI:5452020]   9 115399978 115400556     1     1     1
+4              Hcar2 hydroxycarboxylic acid receptor 2 [Source:MGI Symbol;Acc:MGI:1933383]   5 123855081 123855948     1     1     1
+5            Gm22346             predicted gene, 22346 [Source:MGI Symbol;Acc:MGI:5452123]  17  87208624  87209674    32    31    16
+  Untreated_1 Untreated_2 Untreated_3 Reads_KCL_1 cReads_KCL_1 Reads_KCL_2 cReads_KCL_2 Reads_KCL_3 cReads_KCL_3 Reads_Untreated_1
+1          52          69          55          47           41          27           47          29           45                96
+2          58          32          76          69           75          71           86          52           83               138
+3          30          47          44           3           12          15           14           7           14                43
+4          31          19          37           3            6           7            7           7            7                38
+5          88          72          90          40            8          40            9          25            9                96
+  cReads_Untreated_1 Reads_Untreated_2 cReads_Untreated_2 Reads_Untreated_3 cReads_Untreated_3
+1                 44               112                 43               114                 59
+2                 80               112                 80               184                108
+3                 13                60                 13                62                 18
+4                  7                26                  7                46                  9
+5                  8                80                  8               101                 11
+
+  
+names(target) %>% lapply(function(x){
+  tb %>% as.data.frame %>% 
+    dplyr::filter(seqnames==str_c('chr',target[[x]][1])) %>%  
+    dplyr::filter(start>target[[x]][2]-1000) %>% 
+    dplyr::filter(end<target[[x]][3]+1000) %>% 
+    mutate(GENE_FROM_PAPER=x) %>% dplyr::select(GENE_FROM_PAPER,everything())
+}) %>% purrr::reduce(rbind)
+
+  GENE_FROM_PAPER    id                tmp seqnames    start      end width strand Conc Conc_KLC Conc_Untreated  Fold p.value   FDR  peak
+1          Map3k5 11443 ENSMUSG00000071369    chr10 20016182 20016676   495      * 4.80     4.23           5.20 -0.96  0.0188 0.991 11443
+2             Arc 52140 ENSMUSG00000022602    chr15 74680363 74680780   418      * 3.88     3.80           3.95 -0.14  0.7760 0.996 52140
+3            Per1 23128 ENSMUSG00000020893    chr11 69104639 69104979   341      * 4.50     4.35           4.64 -0.29  0.4410 0.991 23128
+4          Jarid2 37016 ENSMUSG00000057531    chr13 44925676 44926018   343      * 5.57     5.22           5.86 -0.64  0.0279 0.991 37016
+5           Fixb3 32852 ENSMUSG00000033731    chr12 99322540 99322865   326      * 3.94     3.40           4.33 -0.93  0.0516 0.991 32852
+6           Fixb3 32851 ENSMUSG00000033731    chr12 99322070 99322339   270      * 4.24     4.24           4.25 -0.01  1.0000 1.000 32851
+7           Tsgz1 72837 ENSMUSG00000046982    chr18 84028707 84029209   503      * 3.43     2.58           3.96 -1.38  0.0200 0.991 72837
+             feature start_position end_position feature_strand insideFeature distancetoFeature shortestDistance fromOverlappingOrNearest
+1 ENSMUSG00000071369       19934472     20142753              +        inside             81710            81710          NearestLocation
+2 ENSMUSG00000022602       74669083     74672570              -      upstream             -7793             7793          NearestLocation
+3 ENSMUSG00000020893       69095217     69109960              +        inside              9422             4981          NearestLocation
+4 ENSMUSG00000057531       44922079     45002096              -        inside             76420             3597          NearestLocation
+5 ENSMUSG00000033731       99341154     99361827              +      upstream            -18614            18289          NearestLocation
+6 ENSMUSG00000033731       99341154     99361827              +      upstream            -19084            18815          NearestLocation
+7 ENSMUSG00000046982       84011627     84086404              -        inside             57697            17080          NearestLocation
+  external_gene_name                                                                          description Chr    Start      End KCL_1 KCL_2
+1             Map3k5 mitogen-activated protein kinase kinase kinase 5 [Source:MGI Symbol;Acc:MGI:1346876]  10 20016182 20016676    21    10
+2                Arc activity regulated cytoskeletal-associated protein [Source:MGI Symbol;Acc:MGI:88067]  15 74680363 74680780    14    25
+3               Per1                         period circadian clock 1 [Source:MGI Symbol;Acc:MGI:1098283]  11 69104639 69104979    18    26
+4             Dtnbp1                   dystrobrevin binding protein 1 [Source:MGI Symbol;Acc:MGI:2137586]  13 44925676 44926018    37    52
+5      3300002A11Rik                       RIKEN cDNA 3300002A11 gene [Source:MGI Symbol;Acc:MGI:1919073]  12 99322540 99322865     8    15
+6      3300002A11Rik                       RIKEN cDNA 3300002A11 gene [Source:MGI Symbol;Acc:MGI:1919073]  12 99322070 99322339    17    24
+7              Tshz1             teashirt zinc finger family member 1 [Source:MGI Symbol;Acc:MGI:1346031]  18 84028707 84029209     3     9
+  KCL_3 Untreated_1 Untreated_2 Untreated_3 Reads_KCL_1 cReads_KCL_1 Reads_KCL_2 cReads_KCL_2 Reads_KCL_3 cReads_KCL_3 Reads_Untreated_1
+1    30          30          55          45          36           15          27           17          47           17                46
+2     7          20          12          24          29           15          43           18          24           17                37
+3    23          24          29          37          23            5          32            6          29            6                30
+4    33          65          66          75          42            5          57            5          38            5                70
+5    12          20          16          39          10            2          18            3          15            3                22
+6    21          19          26          22          20            3          28            4          25            4                23
+7     8          20          16          19           7            4          14            5          13            5                24
+  cReads_Untreated_1 Reads_Untreated_2 cReads_Untreated_2 Reads_Untreated_3 cReads_Untreated_3
+1                 16                71                 16                66                 21
+2                 17                28                 16                46                 22
+3                  6                35                  6                44                  7
+4                  5                71                  5                82                  7
+5                  2                18                  2                42                  3
+6                  4                30                  4                27                  5
+7                  4                20                  4                25                  6  GENE_FROM_PAPER    id                tmp seqnames    start      end width strand Conc Conc_KLC Conc_Untreated  Fold p.value   FDR  peak
+1          Map3k5 11443 ENSMUSG00000071369    chr10 20016182 20016676   495      * 4.80     4.23           5.20 -0.96  0.0188 0.991 11443
+2             Arc 52140 ENSMUSG00000022602    chr15 74680363 74680780   418      * 3.88     3.80           3.95 -0.14  0.7760 0.996 52140
+3            Per1 23128 ENSMUSG00000020893    chr11 69104639 69104979   341      * 4.50     4.35           4.64 -0.29  0.4410 0.991 23128
+4          Jarid2 37016 ENSMUSG00000057531    chr13 44925676 44926018   343      * 5.57     5.22           5.86 -0.64  0.0279 0.991 37016
+5           Fixb3 32852 ENSMUSG00000033731    chr12 99322540 99322865   326      * 3.94     3.40           4.33 -0.93  0.0516 0.991 32852
+6           Fixb3 32851 ENSMUSG00000033731    chr12 99322070 99322339   270      * 4.24     4.24           4.25 -0.01  1.0000 1.000 32851
+7           Tsgz1 72837 ENSMUSG00000046982    chr18 84028707 84029209   503      * 3.43     2.58           3.96 -1.38  0.0200 0.991 72837
+             feature start_position end_position feature_strand insideFeature distancetoFeature shortestDistance fromOverlappingOrNearest
+1 ENSMUSG00000071369       19934472     20142753              +        inside             81710            81710          NearestLocation
+2 ENSMUSG00000022602       74669083     74672570              -      upstream             -7793             7793          NearestLocation
+3 ENSMUSG00000020893       69095217     69109960              +        inside              9422             4981          NearestLocation
+4 ENSMUSG00000057531       44922079     45002096              -        inside             76420             3597          NearestLocation
+5 ENSMUSG00000033731       99341154     99361827              +      upstream            -18614            18289          NearestLocation
+6 ENSMUSG00000033731       99341154     99361827              +      upstream            -19084            18815          NearestLocation
+7 ENSMUSG00000046982       84011627     84086404              -        inside             57697            17080          NearestLocation
+  external_gene_name                                                                          description Chr    Start      End KCL_1 KCL_2
+1             Map3k5 mitogen-activated protein kinase kinase kinase 5 [Source:MGI Symbol;Acc:MGI:1346876]  10 20016182 20016676    21    10
+2                Arc activity regulated cytoskeletal-associated protein [Source:MGI Symbol;Acc:MGI:88067]  15 74680363 74680780    14    25
+3               Per1                         period circadian clock 1 [Source:MGI Symbol;Acc:MGI:1098283]  11 69104639 69104979    18    26
+4             Dtnbp1                   dystrobrevin binding protein 1 [Source:MGI Symbol;Acc:MGI:2137586]  13 44925676 44926018    37    52
+5      3300002A11Rik                       RIKEN cDNA 3300002A11 gene [Source:MGI Symbol;Acc:MGI:1919073]  12 99322540 99322865     8    15
+6      3300002A11Rik                       RIKEN cDNA 3300002A11 gene [Source:MGI Symbol;Acc:MGI:1919073]  12 99322070 99322339    17    24
+7              Tshz1             teashirt zinc finger family member 1 [Source:MGI Symbol;Acc:MGI:1346031]  18 84028707 84029209     3     9
+  KCL_3 Untreated_1 Untreated_2 Untreated_3 Reads_KCL_1 cReads_KCL_1 Reads_KCL_2 cReads_KCL_2 Reads_KCL_3 cReads_KCL_3 Reads_Untreated_1
+1    30          30          55          45          36           15          27           17          47           17                46
+2     7          20          12          24          29           15          43           18          24           17                37
+3    23          24          29          37          23            5          32            6          29            6                30
+4    33          65          66          75          42            5          57            5          38            5                70
+5    12          20          16          39          10            2          18            3          15            3                22
+6    21          19          26          22          20            3          28            4          25            4                23
+7     8          20          16          19           7            4          14            5          13            5                24
+  cReads_Untreated_1 Reads_Untreated_2 cReads_Untreated_2 Reads_Untreated_3 cReads_Untreated_3
+1                 16                71                 16                66                 21
+2                 17                28                 16                46                 22
+3                  6                35                  6                44                  7
+4                  5                71                  5                82                  7
+5                  2                18                  2                42                  3
+6                  4                30                  4                27                  5
+7                  4                20                  4                25                  6
+```
 </details>
 
 - Jarid2
