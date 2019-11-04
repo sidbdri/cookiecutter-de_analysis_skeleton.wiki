@@ -680,7 +680,32 @@ $Tsgz1
                  
 ```
 
+```R
 
+names(target) %>% lapply(function(x){
+  res$KCL_vs_CTR$result_deseq2 %>% as.data.frame %>% 
+    dplyr::filter(seqnames==str_c('chr',target[[x]][1])) %>%  
+    dplyr::filter(start>target[[x]][2]-1000) %>% 
+    dplyr::filter(end<target[[x]][3]+1000) %>% 
+    mutate(GENE_FROM_PAPER=x) %>% dplyr::select(GENE_FROM_PAPER,everything())
+}) %>% purrr::reduce(rbind)
+
+  GENE_FROM_PAPER seqnames    start      end width strand Conc Conc_KLC Conc_Untreated  Fold p.value   FDR  peak            feature start_position end_position feature_strand insideFeature
+1          Map3k5    chr10 20016435 20016831   397      * 4.90     4.41           5.26 -0.85  0.0279 0.951 10421 ENSMUSG00000071369       19934472     20142753              +        inside
+2             Arc    chr15 74680463 74680916   454      * 4.02     3.98           4.05 -0.07  0.8850 0.987 47154 ENSMUSG00000022602       74669083     74672570              -      upstream
+3            Per1    chr11 69104453 69104846   394      * 4.48     4.28           4.65 -0.37  0.3330 0.951 20876 ENSMUSG00000020893       69095217     69109960              +        inside
+4          Jarid2    chr13 44925548 44926063   516      * 5.60     5.24           5.88 -0.64  0.0269 0.951 33388 ENSMUSG00000057531       44922079     45002096              -        inside
+5           Fixb3    chr12 99322168 99322996   829      * 4.98     4.72           5.20 -0.48  0.1540 0.951 29667 ENSMUSG00000033731       99341154     99361827              +      upstream
+6           Tsgz1    chr18 84028800 84029484   685      * 3.37     2.42           3.94 -1.52  0.0168 0.951 65878 ENSMUSG00000046982       84011627     84086404              -        inside
+  distancetoFeature shortestDistance fromOverlappingOrNearest external_gene_name                                                                          description
+1             81963            81963          NearestLocation             Map3k5 mitogen-activated protein kinase kinase kinase 5 [Source:MGI Symbol;Acc:MGI:1346876]
+2             -7893             7893          NearestLocation                Arc activity regulated cytoskeletal-associated protein [Source:MGI Symbol;Acc:MGI:88067]
+3              9236             5114          NearestLocation               Per1                         period circadian clock 1 [Source:MGI Symbol;Acc:MGI:1098283]
+4             76548             3469          NearestLocation             Dtnbp1                   dystrobrevin binding protein 1 [Source:MGI Symbol;Acc:MGI:2137586]
+5            -18986            18158          NearestLocation      3300002A11Rik                       RIKEN cDNA 3300002A11 gene [Source:MGI Symbol;Acc:MGI:1919073]
+6             57604            17173          NearestLocation              Tshz1             teashirt zinc finger family member 1 [Source:MGI Symbol;Acc:MGI:1346031]
+
+```
 
 - Jarid2
 
