@@ -707,6 +707,46 @@ names(target) %>% lapply(function(x){
 
 ```
 
+To check the top deseq results:
+```R
+> (tb <- res$KCL_vs_CTR$result_deseq2 %>% as.data.frame %>% 
++   tibble::rownames_to_column('id') %>% 
++   tidyr::separate(col='id',into=c('id','tmp'),sep='\\.') %>% 
++   mutate(id=sub(pattern='X',replacement = '',x = id)) %>% 
++   left_join(.,count_matrix %>% tibble::rownames_to_column('id'),by=c('id'='id')) ) %>% head(5)
+      id                tmp seqnames     start       end width strand Conc Conc_KLC Conc_Untreated  Fold  p.value      FDR   peak
+1  23982 ENSMUSG00000086752    chr11 111855387 111856874  1488      * 5.19     6.14           1.34  4.80 4.55e-17 5.36e-12  23982
+2  90945 ENSMUSG00000038330     chr4  88631163  88631812   650      * 4.77    -0.12           5.74 -5.86 8.49e-11 5.00e-06  90945
+3 136994 ENSMUSG00000095467     chr9 115399724 115400479   756      * 4.52     1.81           5.41 -3.60 2.75e-10 1.08e-05 136994
+4  54156 ENSMUSG00000002489    chr16  89904658  89905551   894      * 4.56     2.77           5.34 -2.57 9.80e-08 2.89e-03  54156
+5  87731 ENSMUSG00000028214     chr4  11698081  11699600  1520      * 3.76     0.58           4.68 -4.10 3.50e-07 8.26e-03  87731
+             feature start_position end_position feature_strand insideFeature distancetoFeature shortestDistance fromOverlappingOrNearest
+1 ENSMUSG00000086752      111796347    111800876              -      upstream            -54511            54511          NearestLocation
+2 ENSMUSG00000038330       88627320     88634411              -        inside              3248             2599          NearestLocation
+3 ENSMUSG00000095467      115411234    115411353              -    downstream             11629            10755          NearestLocation
+4 ENSMUSG00000002489       89787111     89980080              -        inside             75422            74529          NearestLocation
+5 ENSMUSG00000028214       11704457     11714752              +      upstream             -6376             4857          NearestLocation
+  external_gene_name                                                                                   description Chr     Start       End
+1            Gm11674                                      predicted gene 11674 [Source:MGI Symbol;Acc:MGI:3650971]  11 111855387 111856874
+2             C87499                                 expressed sequence C87499 [Source:MGI Symbol;Acc:MGI:2140706]   4  88631163  88631812
+3            Gm22243                                     predicted gene, 22243 [Source:MGI Symbol;Acc:MGI:5452020]   9 115399724 115400479
+4              Tiam1                  T cell lymphoma invasion and metastasis 1 [Source:MGI Symbol;Acc:MGI:103306]  16  89904658  89905551
+5                Gem GTP binding protein (gene overexpressed in skeletal muscle) [Source:MGI Symbol;Acc:MGI:99844]   4  11698081  11699600
+  KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3 Reads_KCL_1 cReads_KCL_1 Reads_KCL_2 cReads_KCL_2 Reads_KCL_3 cReads_KCL_3
+1    49   109    76           2           1           7         141           92         215          106         179          103
+2     1     1     1          68          33          97          73           77          73           89          60           86
+3     1    10     1          40          54          58          13           12          24           14          14           14
+4     8     2    12          32          42          76          37           29          35           33          44           32
+5     1     3     1          34          33          21           6           21          27           24          21           23
+  Reads_Untreated_1 cReads_Untreated_1 Reads_Untreated_2 cReads_Untreated_2 Reads_Untreated_3 cReads_Untreated_3
+1               101                 99                80                 98               140                133
+2               151                 83               115                 82               209                112
+3                53                 13                67                 13                76                 18
+4                63                 31                73                 31               117                 41
+5                56                 22                55                 22                51                 30
+
+```
+
 - Jarid2
 
 The location of this gene shown in the graph is in another gene __Dtnbp1__. 
