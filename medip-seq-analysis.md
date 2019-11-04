@@ -652,42 +652,32 @@ target %>% lapply(function(x){
     dplyr::filter(End<x[3]+1000)
 })
 
+
 $Map3k5
-  Chr    Start      End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3 Reads_KCL_1 cReads_KCL_1 Reads_KCL_2 cReads_KCL_2 Reads_KCL_3 cReads_KCL_3 Reads_Untreated_1 cReads_Untreated_1
-1  10 20016435 20016831    24    13    32          33          55          48          35           11          25           12          44           12                44                 11
-  Reads_Untreated_2 cReads_Untreated_2 Reads_Untreated_3 cReads_Untreated_3
-1                66                 11                63                 15
-
+  Chr    Start      End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3 Reads_KCL_1 cReads_KCL_1 Reads_KCL_2 cReads_KCL_2 Reads_KCL_3 cReads_KCL_3 Reads_Untreated_1 cReads_Untreated_1 Reads_Untreated_2 cReads_Untreated_2 Reads_Untreated_3 cReads_Untreated_3
+   10 20016435 20016831    24    13    32          33          55          48          35           11          25           12          44           12                44                 11	             66                 11                63                 15
+  
 $Arc
-  Chr    Start      End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3 Reads_KCL_1 cReads_KCL_1 Reads_KCL_2 cReads_KCL_2 Reads_KCL_3 cReads_KCL_3 Reads_Untreated_1 cReads_Untreated_1
-1  15 74680463 74680916    16    27     9          21          14          25          31           15          45           18          26           17                38                 17
-  Reads_Untreated_2 cReads_Untreated_2 Reads_Untreated_3 cReads_Untreated_3
-1                30                 16                47                 22
-
+  Chr    Start      End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3 Reads_KCL_1 cReads_KCL_1 Reads_KCL_2 cReads_KCL_2 Reads_KCL_3 cReads_KCL_3 Reads_Untreated_1 cReads_Untreated_1 Reads_Untreated_2 cReads_Untreated_2 Reads_Untreated_3 cReads_Untreated_3
+   15 74680463 74680916    16    27     9          21          14          25          31           15          45           18          26           17                38                 17	             30                 16                47                 22
+  
 $Per1
-  Chr    Start      End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3 Reads_KCL_1 cReads_KCL_1 Reads_KCL_2 cReads_KCL_2 Reads_KCL_3 cReads_KCL_3 Reads_Untreated_1 cReads_Untreated_1
-1  11 69104453 69104846    17    25    22          25          28          38          23            6          32            7          29            7                31                  6
-  Reads_Untreated_2 cReads_Untreated_2 Reads_Untreated_3 cReads_Untreated_3
-1                34                  6                46                  8
-
+  Chr    Start      End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3 Reads_KCL_1 cReads_KCL_1 Reads_KCL_2 cReads_KCL_2 Reads_KCL_3 cReads_KCL_3 Reads_Untreated_1 cReads_Untreated_1 Reads_Untreated_2 cReads_Untreated_2 Reads_Untreated_3 cReads_Untreated_3
+   11 69104453 69104846    17    25    22          25          28          38          23            6          32            7          29            7                31                  6	             34                  6                46                  8
+  
 $Jarid2
-  Chr    Start      End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3 Reads_KCL_1 cReads_KCL_1 Reads_KCL_2 cReads_KCL_2 Reads_KCL_3 cReads_KCL_3 Reads_Untreated_1 cReads_Untreated_1
-1  13 44925548 44926063    38    53    33          65          68          77          43            5          58            5          38            5                70                  5
-  Reads_Untreated_2 cReads_Untreated_2 Reads_Untreated_3 cReads_Untreated_3
-1                73                  5                84                  7
-
+  Chr    Start      End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3 Reads_KCL_1 cReads_KCL_1 Reads_KCL_2 cReads_KCL_2 Reads_KCL_3 cReads_KCL_3 Reads_Untreated_1 cReads_Untreated_1 Reads_Untreated_2 cReads_Untreated_2 Reads_Untreated_3 cReads_Untreated_3
+   13 44925548 44926063    38    53    33          65          68          77          43            5          58            5          38            5                70                  5	             73                  5                84                  7
+  
 $Fixb3
-  Chr    Start      End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3 Reads_KCL_1 cReads_KCL_1 Reads_KCL_2 cReads_KCL_2 Reads_KCL_3 cReads_KCL_3 Reads_Untreated_1 cReads_Untreated_1
-1  12 99322168 99322996    21    36    30          37          39          57          30            9          46           10          40           10                46                  9
-  Reads_Untreated_2 cReads_Untreated_2 Reads_Untreated_3 cReads_Untreated_3
-1                48                  9                70                 13
-
+  Chr    Start      End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3 Reads_KCL_1 cReads_KCL_1 Reads_KCL_2 cReads_KCL_2 Reads_KCL_3 cReads_KCL_3 Reads_Untreated_1 cReads_Untreated_1 Reads_Untreated_2 cReads_Untreated_2 Reads_Untreated_3 cReads_Untreated_3
+   12 99322168 99322996    21    36    30          37          39          57          30            9          46           10          40           10                46                  9	             48                  9                70                 13
+  
 $Tsgz1
-  Chr    Start      End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3 Reads_KCL_1 cReads_KCL_1 Reads_KCL_2 cReads_KCL_2 Reads_KCL_3 cReads_KCL_3 Reads_Untreated_1 cReads_Untreated_1
-1  18 84028800 84029484     2     8     8          23          14          17          10            8          17            9          17            9                31                  8
-  Reads_Untreated_2 cReads_Untreated_2 Reads_Untreated_3 cReads_Untreated_3
-1                22                  8                28                 11
-
+  Chr    Start      End KCL_1 KCL_2 KCL_3 Untreated_1 Untreated_2 Untreated_3 Reads_KCL_1 cReads_KCL_1 Reads_KCL_2 cReads_KCL_2 Reads_KCL_3 cReads_KCL_3 Reads_Untreated_1 cReads_Untreated_1 Reads_Untreated_2 cReads_Untreated_2 Reads_Untreated_3 cReads_Untreated_3
+   18 84028800 84029484     2     8     8          23          14          17          10            8          17            9          17            9                31                  8	             22                  8                28                 11
+  
+                 
 ```
 
 
