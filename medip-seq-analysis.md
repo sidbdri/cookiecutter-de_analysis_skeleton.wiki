@@ -285,7 +285,9 @@ After merging neighbouring significant windows, NONE of the two peak sets from D
 
 ---
 
-RE peaksite/window detection:
+<details><summary>RE peaksite/window detection:</summary>
+
+
 
 - DIFFBIND have a 're-center/trim' process to defind the peaksite:
 
@@ -307,11 +309,16 @@ window size will depend on the available sequencing depth, the expected resoluti
 experiment, and on the memory and runtime requirements (the smaller the window size, the
 higher the memory requirements and the bigger the result table).
 
+</details>
 
 
 
 
 ---
+
+<details><summary>exam published data</summary>
+
+
 We want to know the distribution of the reads along the genome, to make sure that it is NOT the case where 
 most of the reads are in only a few regions.
 
@@ -389,9 +396,11 @@ Oh nooo....
 
 It seems that they used nontreated_vs_Input and found 1944 differentially methylated genomic regions. Then they use KCL_vs_Input and found that 89.7% of the 1944 differentially methylated loci had decreased methylation levels. They did not observe any obvious 'peak' when doing nontreated_vs_Input VS KLC_vs_Input.
 </del>
+
+
 ---
 
-<details><summary>We want to figure out how DiffBind workout the count matrix for Deseq2</summary>
+### We want to figure out how DiffBind workout the count matrix for Deseq2
 
 ```R
 #read peak
