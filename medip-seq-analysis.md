@@ -391,7 +391,7 @@ It seems that they used nontreated_vs_Input and found 1944 differentially methyl
 </del>
 ---
 
-We want to figure how the DiffBind workout the count matrix for Deseq2
+<details><summary>We want to figure out how DiffBind workout the count matrix for Deseq2</summary>
 
 ```R
 #read peak
@@ -746,6 +746,7 @@ To check the top deseq results:
 5                56                 22                55                 22                51                 30
 
 ```
+</details>
 
 - Jarid2
 
