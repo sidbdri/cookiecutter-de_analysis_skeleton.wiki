@@ -834,8 +834,11 @@ names(target) %>% lapply(function(x){
 ```
 </details>
 
-- Jarid2
+We cannot significantly identify the peaks genes from the above paper. The above peaks are identified in the paper with a completely different set of tools/packages, which MIGHT be the reason why we are not seeing consistent result.  We decide to try another paper recommended by Kahyee:
+1) https://genomebiology.biomedcentral.com/articles/10.1186/s13059-018-1422-4 - This paper was published from Mandy's lab and it's her work from her previous post-doc who worked on sperm (rats). They did meDIP-seq and from what I know, the bioinformatics was done by John Thomson who is based at IGMM. 
+2) https://academic.oup.com/nar/article/41/11/5639/2411108#82819932 - This is one of the earlier papers published by John Thomson and has both meDIP and hmeDIP of the liver. It is the paper which I was asked to read quite early on as a reference on meDIP and hmeDIP.
+3) https://genome.cshlp.org/content/23/9/1522.full.pdf+html & https://genome.cshlp.org/content/23/9/1541.full.pdf+html - This paper uses human tissue and combined MeDIP + MRE-Seq, and compared it against WGBS for accuracy. It might not be entirely helpful given it is a combination of 2 methylation enrichment methods.
+4) https://www.nature.com/articles/nature09165#Sec25 - This group (Costello) publishes quite widely, and usually in high impact journals so I would hope their dataset would be of reasonable quality! This paper uses human post-mortem brain.
+5) https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE111442 - from John Thomson. Rat liver.
+6) https://cancerres.aacrjournals.org/content/76/10/3097.long - from John Thomson. Mouse liver.
 
-The location of this gene shown in the graph is in another gene __Dtnbp1__. 
-
-![image](https://user-images.githubusercontent.com/3407502/67960347-01a8ae00-fbf2-11e9-835f-fed81ef96b91.png)
