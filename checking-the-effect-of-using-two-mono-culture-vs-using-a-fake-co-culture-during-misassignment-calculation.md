@@ -63,3 +63,50 @@ We suspect this is caused by the different composition of reads of species in th
 	01_HMR             75.9  16.6   7.5
 	03_HMR             53.2  44.1   2.7
 ```
+
+
+
+
+Let's look at some genes
+
+![image](https://user-images.githubusercontent.com/3407502/83008613-55a33600-a00d-11ea-8637-959a4257d4af.png)
+
+
+- ENSRNOG00000012199 Sox2
+
+0.588* c(5.023813,4.695743,1.267060,2.472318) /c(0.133,0.241,0.0394,0.0283)
+[1] 22.21054 11.45683 18.90942 51.36830
+
+```R
+> P_co$P_condition_debug$P%>%filter(gene %in% c('ENSRNOG00000012199'))
+# A tibble: 1 x 11
+  gene                   p `human,mouse_counts` fake_01_HM fake_02_HM fake_03_HM fake_04_HM `01_HMR` `02_HMR` `03_HMR` `04_HMR`
+  <chr>              <dbl>                <dbl>      <dbl>      <dbl>      <dbl>      <dbl>    <dbl>    <dbl>    <dbl>    <dbl>
+1 ENSRNOG00000012199 2598.                0.588     0.0103     0.0262       1.22       1.06    0.133    0.241   0.0394   0.0283
+
+> P_co$P_condition_debug$D
+$`human,mouse`
+  04_HMR   02_HMR   03_HMR   01_HMR 
+2.472318 4.695743 1.267060 5.023813 
+
+> P$`human,mouse`$p[6466,]
+# A tibble: 1 x 6
+  gene               `01_HMR` `02_HMR` `03_HMR` `04_HMR`     p
+  <chr>                 <dbl>    <dbl>    <dbl>    <dbl> <dbl>
+1 ENSRNOG00000012199    2214.    1144.    1892.    5143. 2598.
+
+> P_mono$P_condition_debug$P%>%filter(gene %in% c('ENSRNOG00000012199'))
+# A tibble: 1 x 18
+  gene               p.human p.mouse     p human_counts `05_EC` `06_EC` `07_EC` `08_EC` mouse_counts `13_As` `14_As` `15_As_replacement` `16_As` `01_HMR` `02_HMR` `03_HMR` `04_HMR`
+  <chr>                <dbl>   <dbl> <dbl>        <dbl>   <dbl>   <dbl>   <dbl>   <dbl>        <dbl>   <dbl>   <dbl>               <dbl>   <dbl>    <dbl>    <dbl>    <dbl>    <dbl>
+1 ENSRNOG00000012199       0   4490. 4490.            0       0       0       0       0         1.09  0.0181  0.0429                2.58    2.07    0.133    0.241   0.0394   0.0283
+> P_mono$P_condition_debug$D
+$human
+    04_HMR     02_HMR     03_HMR     01_HMR 
+0.13513955 0.45660661 0.06097529 0.45306509 
+
+$mouse
+  04_HMR   02_HMR   03_HMR   01_HMR 
+2.337179 4.239137 1.206085 4.570748 
+
+```
